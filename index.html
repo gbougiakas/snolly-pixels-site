@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snolly Pixels — your retro game library on Mac, iPhone, iPad and Apple TV</title>
+<meta name="description" content="A native retro game library and player for Mac, iPhone, iPad and Apple TV, with its own emulators and Metal renderer, box art from ScreenScraper, RetroAchievements and saves that follow you between devices.">
+<meta property="og:title" content="Snolly Pixels">
+<meta property="og:description" content="Your retro game library on Mac, iPhone, iPad and Apple TV. Its own emulators and Metal renderer, box art, achievements, saves everywhere.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gbougiakas.github.io/snolly-pixels-site/">
+<meta property="og:image" content="https://gbougiakas.github.io/snolly-pixels-site/images/screens/mac.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#15161c">
+<link rel="icon" href="images/app-icon.png">
+<style>
+  :root {
+    --bg: #15161c;
+    --bg-2: #1a1b22;
+    --panel: #1e2029;
+    --panel-2: #262935;
+    --line: #333747;
+    --text: #eef0f6;
+    --muted: #a3a8b8;
+    --green: #13955a;
+    --blue: #2a68d4;
+    --yellow: #f7c531;
+    --red: #e5343a;
+    --shell: #3a3b42;
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 17px/1.6 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  img { max-width: 100%; display: block; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+
+  /* The four-colour stripe from the controller's buttons, used as a divider and accent. */
+  .stripe { display: flex; gap: 6px; }
+  .stripe i { display: block; width: 22px; height: 5px; border-radius: 3px; }
+  .stripe i:nth-child(1) { background: var(--green); } .stripe i:nth-child(2) { background: var(--blue); }
+  .stripe i:nth-child(3) { background: var(--yellow); } .stripe i:nth-child(4) { background: var(--red); }
+
+  /* Navigation */
+  nav { position: sticky; top: 0; z-index: 10; background: rgba(21,22,28,.82); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; align-items: center; gap: 24px; height: 60px; }
+  nav .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; text-decoration: none; }
+  nav .brand img { width: 30px; height: 30px; border-radius: 7px; }
+  nav .links { margin-left: auto; display: flex; gap: 22px; font-size: 15px; align-items: center; }
+  nav .links a { color: var(--muted); text-decoration: none; }
+  nav .links a:hover { color: var(--text); }
+  nav .links a.gh { color: var(--text); border: 1px solid var(--line); background: var(--panel); padding: 5px 14px; border-radius: 999px; }
+  @media (max-width: 820px) { nav .links a:not(.gh) { display: none; } }
+
+  /* Hero */
+  .hero { text-align: center; padding: 84px 0 30px; position: relative; overflow: hidden; }
+  .hero::before {
+    content: ""; position: absolute; inset: -40% -10% auto; height: 120%;
+    background:
+      radial-gradient(closest-side, rgba(31,166,74,.22), transparent) 18% 40% / 520px 520px no-repeat,
+      radial-gradient(closest-side, rgba(31,95,209,.25), transparent) 42% 20% / 560px 560px no-repeat,
+      radial-gradient(closest-side, rgba(242,183,5,.16), transparent) 64% 45% / 520px 520px no-repeat,
+      radial-gradient(closest-side, rgba(224,38,43,.20), transparent) 85% 25% / 540px 540px no-repeat;
+    pointer-events: none;
+  }
+  .hero > * { position: relative; }
+  .hero .icon { width: 132px; height: 132px; margin: 0 auto 26px; border-radius: 30px; box-shadow: 0 18px 50px rgba(0,0,0,.5); }
+  .hero h1 { font-size: clamp(42px, 7vw, 78px); line-height: 1.02; margin: 0 0 18px; letter-spacing: -.025em; }
+  .hero h1 span { background: linear-gradient(90deg, var(--green), var(--blue) 35%, var(--yellow) 68%, var(--red)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero p.lead { font-size: clamp(18px, 2.4vw, 22px); color: var(--muted); max-width: 740px; margin: 0 auto 30px; }
+  .platforms { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 34px; }
+  .chip { border: 1px solid var(--line); background: var(--panel); padding: 7px 16px; border-radius: 999px; font-size: 15px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; }
+  .chip::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--c, var(--green)); }
+  .cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 24px; border-radius: 999px; font-weight: 700; text-decoration: none; font-size: 16px; }
+  .btn.primary { background: var(--blue); color: #fff; box-shadow: 0 8px 24px rgba(31,95,209,.35); }
+  .btn.primary:hover { background: #2a6ee6; }
+  .btn.ghost { border: 1px solid var(--line); background: var(--panel); }
+  .btn.ghost:hover { background: var(--panel-2); border-color: #474c60; }
+
+  /* The hero picture: the Mac window with an iPhone in front of it. */
+  .stage { position: relative; margin: 60px auto 0; max-width: 1080px; padding-bottom: 40px; }
+  .stage .mac { border-radius: 14px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 40px 100px rgba(0,0,0,.55); }
+  .stage .phone { position: absolute; right: -28px; bottom: 0; width: 21%; border-radius: 34px; overflow: hidden; border: 7px solid #0b0c10; box-shadow: 0 30px 80px rgba(0,0,0,.7); }
+  @media (max-width: 760px) { .stage .phone { right: -6px; width: 30%; border-width: 4px; border-radius: 20px; } }
+  .caption { color: var(--muted); font-size: 14px; text-align: center; margin-top: 14px; }
+
+  /* Numbers */
+  .numbers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 46px; }
+  .number { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 20px 18px; text-align: left; position: relative; overflow: hidden; }
+  .number::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--c); }
+  .number b { display: block; font-size: 34px; line-height: 1.1; letter-spacing: -.02em; }
+  .number span { color: var(--muted); font-size: 15px; }
+  @media (max-width: 760px) { .numbers { grid-template-columns: repeat(2, 1fr); } }
+
+  /* Sections */
+  section { padding: 100px 0 20px; }
+  .eyebrow { font-size: 14px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 10px; display: flex; align-items: center; gap: 12px; }
+  h2 { font-size: clamp(30px, 4.4vw, 46px); line-height: 1.08; margin: 0 0 16px; letter-spacing: -.02em; }
+  .intro { color: var(--muted); font-size: 19px; max-width: 760px; margin: 0 0 40px; }
+
+  /* Two-column feature rows */
+  .split { display: grid; grid-template-columns: 1fr 1.25fr; gap: 56px; align-items: center; }
+  .split.flip { grid-template-columns: 1.25fr 1fr; }
+  .split.flip > :first-child { order: 2; }
+  @media (max-width: 900px) { .split, .split.flip { grid-template-columns: 1fr; gap: 30px; } .split.flip > :first-child { order: 0; } }
+  .split .pic img { border-radius: 14px; border: 1px solid var(--line); box-shadow: 0 30px 80px rgba(0,0,0,.5); }
+  .points { list-style: none; margin: 0; padding: 0; }
+  .points li { padding: 12px 0 12px 38px; position: relative; color: var(--muted); border-bottom: 1px solid var(--line); }
+  .points li:last-child { border-bottom: 0; }
+  .points li b { color: var(--text); }
+  .points li::before { content: ""; position: absolute; left: 4px; top: 17px; width: 18px; height: 18px; border-radius: 50%; background: var(--c, var(--green)); }
+
+  /* The controller legend: what each button does. */
+  .pad-card { background: linear-gradient(160deg, #2a2c36, #1e2029); border: 1px solid var(--line); border-radius: 26px; padding: 40px; display: grid; gap: 28px; justify-items: center; }
+  /* The button row, drawn the way the app draws it: four round buttons in a line on a grey plate. */
+  .pad { display: inline-flex; gap: 18px; padding: 14px 18px; background: #8e8f96; border-radius: 999px; box-shadow: 0 18px 40px rgba(0,0,0,.45); }
+  .pad .k { width: 50px; height: 50px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-size: 20px; }
+  .pad .k.g { background: var(--green); } .pad .k.b { background: var(--blue); } .pad .k.y { background: var(--yellow); color: #222; } .pad .k.r { background: var(--red); }
+  @media (max-width: 420px) { .pad { transform: scale(.8); } }
+  .legend { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 26px; width: 100%; max-width: 460px; }
+  .legend div { display: flex; align-items: center; gap: 12px; font-size: 15px; color: var(--muted); }
+  .legend b { color: var(--text); }
+  .key { width: 30px; height: 30px; border-radius: 50%; flex: none; display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 14px; }
+  .key.g { background: var(--green); } .key.b { background: var(--blue); } .key.y { background: var(--yellow); color: #222; } .key.r { background: var(--red); }
+  .key.sel { width: 40px; height: 22px; border-radius: 11px; background: var(--shell); }
+
+  /* Feature cards */
+  .grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 26px 22px; transition: transform .2s ease, border-color .2s ease; }
+  .card:hover { transform: translateY(-3px); border-color: #454a5e; }
+  .card h3 { margin: 0 0 8px; font-size: 20px; display: flex; align-items: center; gap: 12px; }
+  .card p { margin: 0; color: var(--muted); font-size: 16px; }
+  .dot { width: 34px; height: 34px; border-radius: 50%; flex: none; display: grid; place-items: center; color: #fff; font-size: 17px; }
+  .g { background: var(--green); } .b { background: var(--blue); } .y { background: var(--yellow); color: #222; } .r { background: var(--red); }
+
+  /* Consoles */
+  .consoles { display: flex; flex-wrap: wrap; gap: 30px 34px; }
+  .mk .row { display: flex; flex-wrap: wrap; gap: 14px; }
+  .mk .console { width: 170px; }
+  @media (max-width: 600px) { .consoles, .mk { width: 100%; } .mk .row { display: grid; grid-template-columns: 1fr 1fr; } .mk .console { width: auto; } }
+  .maker { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; font-size: 13px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .maker .stripe i { width: 12px; height: 3px; }
+  .console { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 18px 14px 16px; text-align: center; }
+  .console img { width: 84px; height: 84px; object-fit: contain; margin: 0 auto 10px; }
+  .console strong { display: block; font-size: 16px; }
+  .console small { color: var(--muted); font-size: 13px; }
+  .console em { display: block; font-style: normal; color: var(--muted); font-size: 12px; margin-top: 2px; opacity: .8; }
+
+  /* ScreenScraper */
+  .feature-band { background: linear-gradient(135deg, #1c2440, #1e2029 60%); border: 1px solid var(--line); border-radius: 26px; padding: 46px; display: grid; gap: 36px; grid-template-columns: 1.1fr 1fr; align-items: center; }
+  @media (max-width: 860px) { .feature-band { grid-template-columns: 1fr; padding: 30px; } }
+  .feature-band ul { margin: 0; padding: 0; list-style: none; }
+  .feature-band li { padding: 12px 0 12px 34px; position: relative; border-bottom: 1px solid var(--line); color: var(--muted); }
+  .feature-band li:last-child { border-bottom: 0; }
+  .feature-band li::before { content: "✓"; position: absolute; left: 0; top: 11px; color: var(--green); font-weight: 800; }
+  .feature-band li b { color: var(--text); }
+
+  /* Devices */
+  .devices { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+  .device { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+  .device h3 { margin: 0 0 6px; font-size: 22px; }
+  .device .bar { height: 5px; width: 46px; border-radius: 3px; margin-bottom: 16px; }
+  .device p { margin: 0; color: var(--muted); font-size: 16px; }
+  .gallery { display: grid; gap: 28px; margin: 40px auto 0; max-width: 880px; grid-template-columns: 1.55fr 0.8fr; align-items: end; }
+  .gallery figure, .tv-row figure { margin: 0; }
+  .gallery img, .tv-row img { width: 100%; display: block; border-radius: 12px; border: 1px solid var(--line); box-shadow: 0 24px 60px rgba(0,0,0,.45); }
+  .gallery figcaption, .tv-row figcaption { color: var(--muted); font-size: 14px; margin-top: 10px; text-align: center; }
+  .tv-row { display: grid; gap: 22px; margin-top: 22px; grid-template-columns: repeat(3, 1fr); }
+  .trophies { display: grid; gap: 26px; margin-top: 10px; grid-template-columns: 3fr 0.62fr; grid-template-areas: "mac phone" "tv tv"; align-items: end; }
+  .trophies .t-mac { grid-area: mac; } .trophies .t-phone { grid-area: phone; }
+  .trophies .t-tv { grid-area: tv; max-width: 720px; width: 100%; justify-self: center; }
+  @media (max-width: 860px) { .trophies { grid-template-areas: "mac" "phone" "tv"; } }
+  .trophies figure { margin: 0; }
+  .trophies img { width: 100%; border-radius: 12px; border: 1px solid var(--line); box-shadow: 0 24px 60px rgba(0,0,0,.45); }
+  .trophies figcaption { color: var(--muted); font-size: 14px; margin-top: 10px; text-align: center; }
+  @media (max-width: 860px) {
+    .gallery, .tv-row, .trophies { grid-template-columns: 1fr; }
+    .gallery figure:nth-child(n+2), .trophies figure:nth-child(n+2) { max-width: 360px; margin: 0 auto; }
+  }
+
+  /* Roadmap */
+  .roadmap { display: grid; gap: 12px; }
+  .step { display: grid; grid-template-columns: 120px 1fr; gap: 18px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px 22px; align-items: baseline; }
+  .step .state { font-weight: 800; font-size: 14px; text-transform: uppercase; letter-spacing: .08em; }
+  .step .state.done { color: var(--green); } .step .state.now { color: var(--yellow); } .step .state.next { color: var(--muted); }
+  .step p { margin: 0; color: var(--muted); }
+  .step b { color: var(--text); }
+  @media (max-width: 600px) { .step { grid-template-columns: 1fr; gap: 4px; } }
+
+  /* Closing call */
+  .closing { text-align: center; padding: 70px 30px; margin-top: 100px; border-radius: 30px; border: 1px solid var(--line);
+    background: radial-gradient(circle at 15% 20%, rgba(31,166,74,.22), transparent 40%), radial-gradient(circle at 85% 80%, rgba(224,38,43,.2), transparent 40%), radial-gradient(circle at 70% 10%, rgba(31,95,209,.22), transparent 45%), var(--panel); }
+  .closing h2 { margin-bottom: 12px; }
+  .closing p { color: var(--muted); font-size: 19px; max-width: 620px; margin: 0 auto 28px; }
+  .closing .stripe { justify-content: center; margin-bottom: 26px; }
+
+  footer { margin-top: 90px; border-top: 1px solid var(--line); padding: 40px 0 60px; color: var(--muted); font-size: 15px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 20px 40px; justify-content: space-between; }
+  footer p { margin: 0 0 6px; max-width: 640px; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.shown { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#"><img src="images/app-icon.png" alt="">Snolly Pixels</a>
+    <div class="links">
+      <a href="#controller">Design</a>
+      <a href="#features">Features</a>
+      <a href="#devices">Devices</a>
+      <a href="#trophies">Trophies</a>
+      <a href="#consoles">Consoles</a>
+      <a href="#roadmap">Roadmap</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <img class="icon" src="images/app-icon.png" alt="Snolly Pixels app icon">
+    <h1>Your retro games,<br><span>on every screen you own.</span></h1>
+    <p class="lead" style="margin-bottom:14px">Snolly Pixels is a native library and player for classic console games. Drop your games in one folder: it finds them, dresses them in box art, and plays them on your Mac, iPhone, iPad and Apple TV. Your saves follow you from one to the next. There's nothing to set up.</p>
+    <p class="lead" style="color:var(--text)"><b>Every emulator in it is our own</b>, written from scratch for the app, and every frame is drawn by <b>our own Metal renderer</b>.</p>
+    <div class="platforms">
+      <span class="chip" style="--c:var(--green)">macOS</span><span class="chip" style="--c:var(--blue)">iPhone</span><span class="chip" style="--c:var(--yellow)">iPad</span><span class="chip" style="--c:var(--red)">Apple TV</span>
+    </div>
+    <div class="cta">
+      <a class="btn primary" href="#features">See what it does</a>
+      <span class="btn ghost">Coming to the App Store</span>
+    </div>
+    <div class="stage">
+      <div class="mac"><img src="images/screens/mac.jpg" alt="The Snolly Pixels library on the Mac: rounded sidebar of consoles, a grid of games with box art, and the four-colour controller buttons in the toolbar" loading="eager"></div>
+      <div class="phone"><img src="images/screens/iphone.jpg" alt="The library on an iPhone, grouped by console" loading="eager"></div>
+    </div>
+    <p class="caption">The library on the Mac and iPhone. The games in these pictures are made up for the screenshots; with your own games, box art and details come from ScreenScraper.</p>
+    <div class="numbers">
+      <div class="number" style="--c:var(--green)"><b>13</b><span>consoles on our own emulators</span></div>
+      <div class="number" style="--c:var(--blue)"><b>4</b><span>kinds of Apple device</span></div>
+      <div class="number" style="--c:var(--yellow)"><b>3</b><span>App Stores: Mac, iPhone and iPad, Apple TV</span></div>
+      <div class="number" style="--c:var(--red)"><b>0</b><span>ads, trackers or analytics</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="controller">
+  <div class="wrap split">
+    <div class="reveal">
+      <div class="eyebrow" style="color:var(--green)"><span class="stripe"><i></i><i></i><i></i><i></i></span>Design</div>
+      <h2>Four colours, one row of buttons</h2>
+      <p class="intro" style="margin-bottom:24px">The toolbar is the row of four round buttons from the app icon, each with one job. The sidebar button is the dark pill beside it, and the same four colours run through the whole app.</p>
+      <ul class="points">
+        <li style="--c:var(--green)"><b>Green: Search.</b> A field slides out beside the row. It's there on the Mac (⌘F), iPhone, iPad and Apple TV.</li>
+        <li style="--c:var(--blue)"><b>Blue: View.</b> Icons, cards or a list, and the switch for grouping by console.</li>
+        <li style="--c:var(--yellow)"><b>Yellow: Scrape</b> on the Mac, <b>Add Games</b> on iPhone and iPad.</li>
+        <li style="--c:var(--red)"><b>Red: Details</b> on the Mac, <b>Settings</b> on iPhone and iPad.</li>
+      </ul>
+    </div>
+    <div class="pad-card reveal">
+      <div class="pad" role="img" aria-label="The toolbar's four round buttons in a row, green, blue, yellow and red, on a grey plate">
+        <span class="k g">⌕</span><span class="k b">▦</span><span class="k y">↓</span><span class="k r">ℹ</span>
+      </div>
+      <div class="legend">
+        <div><span class="key g"></span><b>Search</b></div>
+        <div><span class="key b"></span><b>View</b></div>
+        <div><span class="key y"></span><b>Scrape / Add</b></div>
+        <div><span class="key r"></span><b>Details / Settings</b></div>
+        <div style="grid-column:1/-1"><span class="key sel"></span><span><b>Sidebar</b>: show or hide the sidebar</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="grouping">
+  <div class="wrap split flip">
+    <div class="reveal">
+      <div class="eyebrow" style="color:var(--blue)"><span class="stripe"><i></i><i></i><i></i><i></i></span>Your shelf, your order</div>
+      <h2>Group by console. Sort by name, year or maker.</h2>
+      <p class="intro" style="margin-bottom:24px">Turn on <b>Group by Console</b> and All Games and Favorites become shelves, one per console, each with a header that stays at the top as you scroll. The sidebar and the shelves follow the same order.</p>
+      <ul class="points">
+        <li style="--c:var(--green)"><b>Name:</b> A to Z, the way you'd look for it.</li>
+        <li style="--c:var(--blue)"><b>Year:</b> from the Atari 2600 in 1977 to the Game Boy Advance in 2001.</li>
+        <li style="--c:var(--yellow)"><b>Manufacturer:</b> Atari, NEC, Nintendo and Sega, each under its own label.</li>
+        <li style="--c:var(--red)"><b>Rounded cards</b> in the sidebar, with a green bar on what you're looking at.</li>
+      </ul>
+    </div>
+    <div class="pic reveal"><img src="images/screens/mac-grouped.jpg" alt="The Mac library grouped by console: shelves for Atari 2600 and PC Engine, with the console's maker and year in each header" loading="lazy"></div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <div class="eyebrow" style="color:var(--yellow)"><span class="stripe"><i></i><i></i><i></i><i></i></span>Features</div>
+    <h2>A game library that feels at home on Apple devices</h2>
+    <p class="intro">Written in Swift and SwiftUI from the ground up, with no web views and no ports. The emulators are our own, and the picture goes straight to the screen through our own Metal renderer. It's quick, it follows the system's look, and you can drive it with the keyboard, a mouse, touch, a Siri Remote or a game controller.</p>
+    <div class="grid">
+      <div class="card"><h3><span class="dot g">▦</span>One library, by console</h3><p>Scans your Games folder and sorts every game by console, with icon, card and list views, console shelves, favourites, search, sorting, multi-select and bulk edits.</p></div>
+      <div class="card"><h3><span class="dot b">✦</span>Box art and details</h3><p>Box art, title screens, screenshots, logos, descriptions, genres, players and release dates from ScreenScraper, with TheGamesDB as a fallback. You can edit any detail and set your own cover.</p></div>
+      <div class="card"><h3><span class="dot y">▶</span>Our own emulators</h3><p>Every built-in emulator is Snolly Pixels's own, written from scratch for the app, with no code from other emulators. They run without JIT, so it works on iPhone, iPad and Apple TV, and plays at full speed with no extra setup.</p></div>
+      <div class="card"><h3><span class="dot r">☁</span>Saves that follow you</h3><p>Start a game on the Mac, carry on on the iPad, and finish it on the TV. Cartridge saves, save states with screenshots and emulator options all sync through your own iCloud, and the newest copy wins.</p></div>
+      <div class="card"><h3><span class="dot g">⟳</span>The same library everywhere</h3><p>Scrape once on the Mac and every device gets the covers. Favourites and edits sync both ways through CloudKit in your private iCloud database. No server and no account other than your Apple Account.</p></div>
+      <div class="card"><h3><span class="dot b">⌕</span>Search everywhere</h3><p>Find a game by name on every device: from the green Y button on the Mac, iPhone and iPad, and from its own tab, right after Home, on the Apple TV.</p></div>
+      <div class="card"><h3><span class="dot y">🎮</span>Controllers first</h3><p>Use any controller the system supports, or a plain USB/Bluetooth HID pad on the Mac. Browse the library with the d-pad and switch consoles with L and R. Shortcuts follow RetroArch's. iPhone and iPad show touch controls until a controller connects.</p></div>
+      <div class="card"><h3><span class="dot r">◐</span>Our own Metal renderer</h3><p>Each frame goes from the emulator to the screen through our own Metal renderer and shaders, picked for you: a CRT that glows brighter on HDR displays for the home consoles, and each handheld's original LCD, with its pixel grid and colours. Nothing to choose.</p></div>
+      <div class="card"><h3><span class="dot g">⏪</span>Play the way you like</h3><p>Four save-state slots with screenshots, auto-resume where you left off, rewind, fast-forward and per-game options. Frame pacing is tied to your display's refresh rate for smooth motion.</p></div>
+      <div class="card"><h3><span class="dot b">⚙</span>Native everywhere</h3><p>Swift, SwiftUI and Metal on every device, with no JIT and no web views, so the same app follows the rules of the Mac, iPhone, iPad and Apple TV App Stores.</p></div>
+      <div class="card"><h3><span class="dot y">🏆</span>RetroAchievements</h3><p>Earn <a href="https://retroachievements.org">RetroAchievements</a> in the built-in player on every device, with unlock banners, progress, leaderboards and hardcore mode. Sign in once and your other devices sign in through iCloud Keychain.</p></div>
+      <div class="card"><h3><span class="dot r">♥</span>Respects you</h3><p>Ships with free homebrew games, so you can try it before adding your own. No ads, no tracking and no analytics.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="devices">
+  <div class="wrap">
+    <div class="eyebrow" style="color:var(--red)"><span class="stripe"><i></i><i></i><i></i><i></i></span>Every device</div>
+    <h2>One Games folder. Four kinds of screen.</h2>
+    <p class="intro">Your games live in a single folder in iCloud Drive, with a sub-folder per console. Each device reads it in the way that suits it best.</p>
+    <div class="devices">
+      <div class="device"><div class="bar" style="background:var(--green)"></div><h3>Mac</h3><p>The full library manager: scraping, editing and bulk actions. Games play in the built-in player, in a window or full screen.</p></div>
+      <div class="device"><div class="bar" style="background:var(--blue)"></div><h3>iPhone</h3><p>Your library in your pocket, with touch controls and Files app access. A game downloads from iCloud when you start it.</p></div>
+      <div class="device"><div class="bar" style="background:var(--yellow)"></div><h3>iPad</h3><p>Big box-art shelves, controller support and split-second resume: a portable console with your whole collection.</p></div>
+      <div class="device"><div class="bar" style="background:var(--red)"></div><h3>Apple TV</h3><p>The same library, synced over CloudKit, played from the sofa with a controller. Pick up from Continue Playing where you left off on any other device.</p></div>
+    </div>
+    <div class="gallery reveal">
+      <figure><img src="images/screens/ipad.jpg" alt="The library on an iPad: the logo heads a sidebar of rounded cards, and games are grouped by console" loading="lazy"><figcaption>iPad: shelves by console, sorted by manufacturer</figcaption></figure>
+      <figure><img src="images/screens/iphone.jpg" alt="The library on an iPhone with the row of four buttons" loading="lazy"><figcaption>iPhone</figcaption></figure>
+    </div>
+    <div class="tv-row reveal">
+      <figure><img src="images/screens/tv-home.jpg" alt="Apple TV Home with Continue Playing and Favorites rows" loading="lazy"><figcaption>Apple TV: Home</figcaption></figure>
+      <figure><img src="images/screens/tv-sidebar.jpg" alt="Apple TV sidebar with every console" loading="lazy"><figcaption>Apple TV: consoles</figcaption></figure>
+      <figure><img src="images/screens/tv-detail.jpg" alt="A game's page on the Apple TV with Play and Favorite" loading="lazy"><figcaption>Apple TV: a game's page</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="trophies">
+  <div class="wrap">
+    <div class="eyebrow" style="color:var(--yellow)"><span class="stripe"><i></i><i></i><i></i><i></i></span>The Trophy Room</div>
+    <h2>Every achievement you've won, on one shelf</h2>
+    <p class="intro">Your RetroAchievements points, per console and per game: the games you're close to finishing, your masteries, and how rare each achievement is. One tap on Play takes you back into the game.</p>
+    <div class="trophies reveal">
+      <figure class="t-mac"><img src="images/screens/mac-trophies.jpg" alt="The Trophy Room on the Mac: player card with points, Almost There shelf and consoles with progress" loading="lazy"><figcaption>Mac</figcaption></figure>
+      <figure class="t-tv"><img src="images/screens/tv-trophies.jpg" alt="A game's achievements on the Apple TV" loading="lazy"><figcaption>Apple TV: a game's achievements</figcaption></figure>
+      <figure class="t-phone"><img src="images/screens/iphone-trophies.jpg" alt="The Trophy Room on an iPhone" loading="lazy"><figcaption>iPhone</figcaption></figure>
+    </div>
+    <p class="caption">The games and player shown are made up for these pictures; the app ships with no commercial games.</p>
+  </div>
+</section>
+
+<section id="consoles">
+  <div class="wrap">
+    <div class="eyebrow" style="color:var(--green)"><span class="stripe"><i></i><i></i><i></i><i></i></span>Built-in consoles</div>
+    <h2>Thirteen classic systems, built in</h2>
+    <p class="intro">Each console runs on Snolly Pixels's own emulator for it. The same core builds ship on every device, so a save state made on one plays on all the others.</p>
+    <div class="consoles">
+      <div class="mk">
+        <div class="maker"><span class="stripe"><i></i><i></i><i></i><i></i></span>Atari</div>
+        <div class="row">
+          <div class="console"><img src="images/consoles/atari2600.png" alt=""><strong>Atari 2600</strong><small>Snolly</small><em>1977</em></div>
+        </div>
+      </div>
+      <div class="mk">
+        <div class="maker"><span class="stripe"><i></i><i></i><i></i><i></i></span>NEC</div>
+        <div class="row">
+          <div class="console"><img src="images/consoles/pcengine.png" alt=""><strong>PC Engine / TurboGrafx-16</strong><small>Snolly</small><em>1987</em></div>
+          <div class="console"><img src="images/consoles/supergrafx.png" alt=""><strong>SuperGrafx</strong><small>Snolly</small><em>1989</em></div>
+        </div>
+      </div>
+      <div class="mk">
+        <div class="maker"><span class="stripe"><i></i><i></i><i></i><i></i></span>Nintendo</div>
+        <div class="row">
+          <div class="console"><img src="images/consoles/nes.png" alt=""><strong>NES / Famicom</strong><small>Snolly</small><em>1983</em></div>
+          <div class="console"><img src="images/consoles/fds.png" alt=""><strong>Famicom Disk System</strong><small>Snolly · your BIOS</small><em>1986</em></div>
+          <div class="console"><img src="images/consoles/gb.png" alt=""><strong>Game Boy</strong><small>Snolly</small><em>1989</em></div>
+          <div class="console"><img src="images/consoles/snes.png" alt=""><strong>Super Nintendo</strong><small>Snolly</small><em>1990</em></div>
+          <div class="console"><img src="images/consoles/gbc.png" alt=""><strong>Game Boy Color</strong><small>Snolly</small><em>1998</em></div>
+          <div class="console"><img src="images/consoles/gba.png" alt=""><strong>Game Boy Advance</strong><small>Snolly</small><em>2001</em></div>
+        </div>
+      </div>
+      <div class="mk">
+        <div class="maker"><span class="stripe"><i></i><i></i><i></i><i></i></span>Sega</div>
+        <div class="row">
+          <div class="console"><img src="images/consoles/sg-1000.png" alt=""><strong>SG-1000</strong><small>Snolly</small><em>1983</em></div>
+          <div class="console"><img src="images/consoles/mastersystem.png" alt=""><strong>Master System</strong><small>Snolly</small><em>1985</em></div>
+          <div class="console"><img src="images/consoles/genesis.png" alt=""><strong>Mega Drive / Genesis</strong><small>Snolly</small><em>1988</em></div>
+          <div class="console"><img src="images/consoles/gamegear.png" alt=""><strong>Game Gear</strong><small>Snolly</small><em>1990</em></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="screenscraper">
+  <div class="wrap">
+    <div class="feature-band">
+      <div>
+        <div class="eyebrow" style="color:var(--red)">Art &amp; metadata</div>
+        <h2>Powered by ScreenScraper</h2>
+        <p class="intro" style="margin-bottom:0">A retro library is only as good as its art. Snolly Pixels uses ScreenScraper's community database for box art, screenshots, title screens, wheel logos and game details, matched by file hash and name for every console it knows.</p>
+      </div>
+      <ul>
+        <li><b>Each player's own account.</b> Players sign in with their own ScreenScraper login, which is kept in the system Keychain, so their own quota and contributor level apply.</li>
+        <li><b>Gentle on the servers.</b> Players choose how many games are looked up at once (one to eight). A game that already has its details isn't looked up again unless the player asks. Every image is downloaded once, kept on the device, and shared with the player's other devices through iCloud instead of being fetched again.</li>
+        <li><b>Credit where it's due.</b> ScreenScraper is named as the source in the app's settings and in the project's documentation.</li>
+        <li><b>Only what's needed.</b> The app asks only for the media types it shows, in the player's own region and language.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="roadmap">
+  <div class="wrap">
+    <div class="eyebrow" style="color:var(--green)"><span class="stripe"><i></i><i></i><i></i><i></i></span>Roadmap</div>
+    <h2>Where it's going</h2>
+    <p class="intro">Snolly Pixels is in active development, and the Mac app is used every day. Here's where things stand.</p>
+    <div class="roadmap">
+      <div class="step"><span class="state done">Done</span><p><b>Mac library manager:</b> scanning, scraping, editing, favourites, bulk actions, and controller navigation.</p></div>
+      <div class="step"><span class="state done">Done</span><p><b>Our own emulators</b> for 13 consoles on Mac, iPhone, iPad and Apple TV (the Famicom Disk System on Mac, iPhone and iPad), with screen filters, save states, rewind and auto-resume.</p></div>
+      <div class="step"><span class="state done">Done</span><p><b>iCloud everywhere:</b> one Games folder, saves in iCloud Drive, and the library, games and saves on the Apple TV through CloudKit.</p></div>
+      <div class="step"><span class="state done">Done</span><p><b>RetroAchievements</b> on every device, with hardcore mode, and an <b>Apple TV app</b> with Home, Continue Playing, consoles, search and game pages. The <b>Trophy Room</b> shows every achievement won, per console and game.</p></div>
+      <div class="step"><span class="state done">Done</span><p><b>The look:</b> the row of four buttons, console shelves, sorting consoles by name, year or maker, and search on every device.</p></div>
+      <div class="step"><span class="state now">Next</span><p>The <b>TestFlight beta</b> and the <b>App Store</b> for Mac, iPhone, iPad and Apple TV.</p></div>
+      <div class="step"><span class="state next">Later</span><p>More consoles (Atari 7800, Lynx, Neo Geo Pocket, WonderSwan and more), and heavier systems such as the PlayStation and N64 on newer devices.</p></div>
+    </div>
+
+    <div class="closing reveal">
+      <div class="stripe"><i></i><i></i><i></i><i></i></div>
+      <h2>Press Start.</h2>
+      <p>Coming to the App Store for Mac, iPhone, iPad and Apple TV.</p>
+      <div class="cta">
+        <a class="btn primary" href="#features">See what it does</a>
+        <a class="btn ghost" href="privacy.html">Privacy policy</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <p><b style="color:var(--text)">Snolly Pixels</b>. © 2026 George Bougiakas. All rights reserved.</p>
+      <p>Game art and data from <a href="https://www.screenscraper.fr">ScreenScraper</a> and <a href="https://thegamesdb.net">TheGamesDB</a>. Achievements from <a href="https://retroachievements.org">RetroAchievements</a>. Emulation by Snolly Pixels's own cores and Metal renderer, written for the app.</p>
+      <p>No games are included apart from free homebrew titles whose licences allow sharing. Play games you own.</p>
+    </div>
+    <div>
+      <p><a href="privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Fade sections in as they scroll into view (skipped when reduced motion is on: the CSS does nothing then).
+  const seen = new IntersectionObserver(entries => {
+    for (const e of entries) if (e.isIntersecting) { e.target.classList.add("shown"); seen.unobserve(e.target); }
+  }, { rootMargin: "0px 0px -60px 0px" });
+  document.querySelectorAll(".reveal").forEach(el => seen.observe(el));
+</script>
+</body>
+</html>
