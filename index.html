@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Snolly Pixels — your retro game library on Mac, iPhone, iPad and Apple TV</title>
-<meta name="description" content="A native retro game library and player for Mac, iPhone, iPad and Apple TV, with its own emulators and Metal renderer, box art from ScreenScraper, RetroAchievements and saves that follow you between devices.">
+<meta name="description" content="A native retro game library and player for Mac, iPhone, iPad and Apple TV, with its own emulators and Metal renderer, box art from Libretro Thumbnails and TheGamesDB, RetroAchievements and saves that follow you between devices.">
 <meta property="og:title" content="Snolly Pixels">
 <meta property="og:description" content="Your retro game library on Mac, iPhone, iPad and Apple TV. Its own emulators and Metal renderer, box art, achievements, saves everywhere.">
 <meta property="og:type" content="website">
@@ -154,15 +154,6 @@
   .console small { color: var(--muted); font-size: 13px; }
   .console em { display: block; font-style: normal; color: var(--muted); font-size: 12px; margin-top: 2px; opacity: .8; }
 
-  /* ScreenScraper */
-  .feature-band { background: linear-gradient(135deg, #1c2440, #1e2029 60%); border: 1px solid var(--line); border-radius: 26px; padding: 46px; display: grid; gap: 36px; grid-template-columns: 1.1fr 1fr; align-items: center; }
-  @media (max-width: 860px) { .feature-band { grid-template-columns: 1fr; padding: 30px; } }
-  .feature-band ul { margin: 0; padding: 0; list-style: none; }
-  .feature-band li { padding: 12px 0 12px 34px; position: relative; border-bottom: 1px solid var(--line); color: var(--muted); }
-  .feature-band li:last-child { border-bottom: 0; }
-  .feature-band li::before { content: "✓"; position: absolute; left: 0; top: 11px; color: var(--green); font-weight: 800; }
-  .feature-band li b { color: var(--text); }
-
   /* Devices */
   .devices { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
   .device { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
@@ -258,7 +249,7 @@
       <div class="mac"><img src="images/screens/mac.jpg" alt="The Snolly Pixels library on the Mac: rounded sidebar of consoles, a grid of games with box art, and the row of four coloured buttons in the toolbar" loading="eager"></div>
       <div class="phone"><img src="images/screens/iphone.jpg" alt="The library on an iPhone, grouped by console" loading="eager"></div>
     </div>
-    <p class="caption">The library on the Mac and iPhone. The games in these pictures are made up for the screenshots; with your own games, box art and details come from ScreenScraper.</p>
+    <p class="caption">The library on the Mac and iPhone. The games in these pictures are made up for the screenshots; with your own games, box art and details come from Libretro Thumbnails and TheGamesDB.</p>
     <div class="numbers">
       <div class="number" style="--c:var(--green)"><b>13</b><span>consoles on our own emulators</span></div>
       <div class="number" style="--c:var(--blue)"><b>4</b><span>kinds of Apple device</span></div>
@@ -320,7 +311,7 @@
     <p class="intro">Written in Swift and SwiftUI from the ground up, with no web views and no ports. The emulators are our own, and the picture goes straight to the screen through our own Metal renderer. It's quick, it follows the system's look, and you can drive it with the keyboard, a mouse, touch, a Siri Remote or a game controller.</p>
     <div class="grid">
       <div class="card"><h3><span class="dot g">▦</span>One library, by console</h3><p>Scans your Games folder and sorts every game by console, with icon, card and list views, console shelves, favourites, search, sorting, multi-select and bulk edits.</p></div>
-      <div class="card"><h3><span class="dot b">✦</span>Box art and details</h3><p>Box art, title screens, screenshots, logos, descriptions, genres, players and release dates from ScreenScraper, with TheGamesDB as a fallback. You can edit any detail and set your own cover.</p></div>
+      <div class="card"><h3><span class="dot b">✦</span>Box art and details</h3><p>Box art, title screens, screenshots and logos from Libretro Thumbnails, with descriptions, genres, players and release dates from TheGamesDB. You can edit any detail and set your own cover.</p></div>
       <div class="card"><h3><span class="dot y">▶</span>Our own emulators</h3><p>Every built-in emulator is Snolly Pixels's own, written from scratch for the app, with no code from other emulators. They run without JIT, so it works on iPhone, iPad and Apple TV, and plays at full speed with no extra setup.</p></div>
       <div class="card"><h3><span class="dot r">☁</span>Saves that follow you</h3><p>Start a game on the Mac, carry on on the iPad, and finish it on the TV. Cartridge saves, save states with screenshots and emulator options all sync through your own iCloud, and the newest copy wins.</p></div>
       <div class="card"><h3><span class="dot g">⟳</span>The same library everywhere</h3><p>Scrape once on the Mac and every device gets the covers. Favourites and edits sync both ways through CloudKit in your private iCloud database. No server and no account other than your Apple Account.</p></div>
@@ -490,24 +481,6 @@
   </div>
 </section>
 
-<section id="screenscraper">
-  <div class="wrap">
-    <div class="feature-band">
-      <div>
-        <div class="eyebrow" style="color:var(--red)">Art &amp; metadata</div>
-        <h2>Powered by ScreenScraper</h2>
-        <p class="intro" style="margin-bottom:0">A retro library is only as good as its art. Snolly Pixels uses ScreenScraper's community database for box art, screenshots, title screens, wheel logos and game details, matched by file hash and name for every console it knows.</p>
-      </div>
-      <ul>
-        <li><b>Each player's own account.</b> Players sign in with their own ScreenScraper login, which is kept in the system Keychain, so their own quota and contributor level apply.</li>
-        <li><b>Gentle on the servers.</b> Players choose how many games are looked up at once (one to eight). A game that already has its details isn't looked up again unless the player asks. Every image is downloaded once, kept on the device, and shared with the player's other devices through iCloud instead of being fetched again.</li>
-        <li><b>Credit where it's due.</b> ScreenScraper is named as the source in the app's settings and in the project's documentation.</li>
-        <li><b>Only what's needed.</b> The app asks only for the media types it shows, in the player's own region and language.</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
 <section id="roadmap">
   <div class="wrap">
     <div class="eyebrow" style="color:var(--green)"><span class="stripe"><i></i><i></i><i></i><i></i></span>Roadmap</div>
@@ -539,7 +512,7 @@
   <div class="wrap">
     <div>
       <p><b style="color:var(--text)">Snolly Pixels</b>. © 2026 George Bougiakas. All rights reserved.</p>
-      <p>Game art and data from <a href="https://www.screenscraper.fr">ScreenScraper</a> and <a href="https://thegamesdb.net">TheGamesDB</a>. Achievements from <a href="https://retroachievements.org">RetroAchievements</a>. Emulation by Snolly Pixels's own cores and Metal renderer, written for the app.</p>
+      <p>Game art and data from <a href="https://github.com/libretro-thumbnails">Libretro Thumbnails</a> and <a href="https://thegamesdb.net">TheGamesDB</a>. Achievements from <a href="https://retroachievements.org">RetroAchievements</a>. Emulation by Snolly Pixels's own cores and Metal renderer, written for the app.</p>
       <p>No games are included apart from free homebrew titles whose licences allow sharing. Play games you own.</p>
     </div>
     <div>
