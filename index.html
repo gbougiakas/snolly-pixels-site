@@ -155,7 +155,7 @@
   @media (max-width: 700px) { .legend { grid-template-columns: 1fr 1fr; } }
 
   /* The picture chapter: one pixel-art scene, from sharp pixels to a CRT. */
-  .crt-wrap { --k: 0; width: min(860px, 88vw, calc((100vh - 480px) * 4 / 3)); width: min(860px, 88vw, calc((100svh - 480px) * 4 / 3)); min-width: 260px; position: relative; }
+  .crt-wrap { --k: 0; width: min(860px, 88vw, calc((100vh - 540px) * 4 / 3)); width: min(860px, 88vw, calc((100svh - 540px) * 4 / 3)); min-width: 260px; position: relative; }
   .crt { position: relative; aspect-ratio: 4 / 3; margin: 0 auto; overflow: hidden; background: #000;
     border-radius: calc(var(--k) * 6%) / calc(var(--k) * 8%);
     box-shadow: 0 0 0 calc(var(--k) * 18px) #24252c, 0 0 0 calc(var(--k) * 20px) #3a3c46, 0 40px 100px rgba(0,0,0,.6); }
@@ -165,7 +165,7 @@
     background: repeating-linear-gradient(to bottom, rgba(0,0,0,.42) 0 2px, transparent 2px 4px); mix-blend-mode: multiply; }
   .crt::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: var(--k);
     background: radial-gradient(ellipse at 50% 40%, rgba(255,255,255,.10), transparent 55%), radial-gradient(ellipse at center, transparent 58%, rgba(0,0,0,.65)); }
-  .crt-label { display: flex; justify-content: center; gap: 10px; margin-top: calc(28px + var(--k) * 26px); }
+  .crt-label { display: flex; justify-content: center; gap: 10px; margin: 0 0 34px; }
   .crt-label span { padding: 6px 14px; border-radius: 999px; font-size: 14px; font-weight: 600; border: 1px solid var(--line); color: var(--muted); transition: all .25s; }
   .crt-label span.on { background: var(--text); color: var(--bg); border-color: var(--text); }
 
@@ -375,8 +375,8 @@
     </div>
     <div class="media mv">
       <div class="crt-wrap">
-        <div class="crt" id="crt"><canvas id="scene" width="128" height="96" aria-label="A made-up pixel-art landscape, drawn first with sharp pixels and then on a CRT television" role="img"></canvas></div>
         <div class="crt-label"><span id="lblSharp" class="on">Sharp pixels</span><span id="lblCrt">CRT</span></div>
+        <div class="crt" id="crt"><canvas id="scene" width="128" height="96" aria-label="A made-up pixel-art landscape, drawn first with sharp pixels and then on a CRT television" role="img"></canvas></div>
       </div>
     </div>
   </div>
