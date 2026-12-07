@@ -64,40 +64,41 @@
   .btn.ghost { border: 1px solid #4a4f63; color: var(--text); }
   .btn.ghost:hover { background: rgba(255,255,255,.06); }
 
-  /* Scroll scenes: a tall section whose stage stays on screen while --p runs from 0 to 1. */
-  .scene { position: relative; --p: 0; }
+  /* Scroll scenes: a tall section whose stage stays on screen. The script moves the pieces with
+     transform and opacity only, so the browser can animate them without repainting. */
+  .scene { position: relative; }
+  .mv { will-change: transform, opacity; }
   .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
 
   /* 1. Hero */
-  .hero { height: 460vh; }
+  .hero { height: 330vh; }
   .hero .stage { display: flex; flex-direction: column; align-items: center; padding-top: clamp(40px, 9vh, 96px); }
-  .hero .glow { position: absolute; inset: -20% -10% auto; height: 110%; pointer-events: none; opacity: calc(1 - var(--p) * 3);
+  .hero .glow { position: absolute; inset: -20% -10% auto; height: 110%; pointer-events: none;
     background:
       radial-gradient(closest-side, rgba(31,166,74,.24), transparent) 15% 35% / 560px 560px no-repeat,
       radial-gradient(closest-side, rgba(31,95,209,.28), transparent) 40% 15% / 600px 600px no-repeat,
       radial-gradient(closest-side, rgba(242,183,5,.16), transparent) 65% 40% / 520px 520px no-repeat,
       radial-gradient(closest-side, rgba(224,38,43,.22), transparent) 88% 20% / 560px 560px no-repeat; }
-  .hero .copy { text-align: center; position: relative; padding: 0 24px;
-    opacity: clamp(0, calc(1 - var(--p) * 4.5), 1); transform: translateY(calc(var(--p) * -400px)) scale(calc(1 - var(--p) * .4)); }
+  .hero .copy { text-align: center; position: relative; padding: 0 24px; }
   .hero .icon { width: clamp(88px, 12vh, 120px); height: auto; aspect-ratio: 1; margin: 0 auto 22px; border-radius: 26%; box-shadow: 0 18px 50px rgba(0,0,0,.55); }
   .hero h1 { font-size: clamp(44px, 8vw, 96px); line-height: 1; margin: 0 0 16px; letter-spacing: -.035em; font-weight: 700; }
   .hero .lead { font-size: clamp(19px, 2.4vw, 26px); color: var(--muted); margin: 0 auto 26px; max-width: 760px; line-height: 1.3; }
   .hero .cta { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
   .hero .devices { position: absolute; left: 50%; bottom: 0; width: min(1100px, 92vw);
-    transform: translate(-50%, calc((1 - min(var(--p) * 3.6, 1)) * 52%)) scale(calc(.78 + min(var(--p) * 3.6, 1) * .22 + clamp(0, calc((var(--p) - .3) * 2), 1) * .1));
-    transform-origin: 50% 100%;
-    filter: blur(calc(clamp(0, calc((var(--p) - .3) * 6.6), 1) * 30px)) brightness(calc(1 - clamp(0, calc((var(--p) - .3) * 6.6), 1) * .6));
+    transform: translate(-50%, 52%) scale(.78); transform-origin: 50% 100%;
     margin-bottom: clamp(20px, 6vh, 60px); }
   .hero .mac { border-radius: 14px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 50px 120px rgba(0,0,0,.6); }
   .hero .phone { position: absolute; right: -2%; bottom: -4%; width: 21%; border-radius: 30px; overflow: hidden; border: 7px solid #050608; box-shadow: 0 30px 80px rgba(0,0,0,.75);
-    transform: translateX(calc((1 - min(var(--p) * 4, 1)) * 60%)); opacity: clamp(0, calc(var(--p) * 6), 1); }
+    transform: translateX(60%); opacity: 0; }
+  /* Instead of blurring the big picture (slow), a sheet of the background colour fades over it. */
+  .hero .dim { position: absolute; inset: 0; z-index: 1; opacity: 0; pointer-events: none;
+    background: radial-gradient(ellipse at 50% 55%, rgba(21,22,28,.78), var(--bg) 75%); }
   @media (max-width: 700px) { .hero .phone { width: 28%; border-width: 4px; border-radius: 18px; } .hero .devices { bottom: 16vh; } }
 
   /* 2. The statement, inside the hero: three lines light up one after another over the blurred picture. */
-  .hero .say { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 0 24px; z-index: 2;
-    opacity: clamp(0, calc((var(--p) - .36) * 9), 1); }
-  .hero .say p { margin: 0; font-size: clamp(34px, 5.6vw, 72px); font-weight: 700; line-height: 1.08; letter-spacing: -.03em; max-width: 1000px; text-shadow: 0 4px 40px rgba(0,0,0,.5); }
-  .hero .say span { display: block; opacity: clamp(.16, calc((var(--p) - .42) * 7.5 - var(--i) * 1.05 - .1), 1); }
+  .hero .say { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 0 24px; z-index: 2; opacity: 0; }
+  .hero .say p { margin: 0; font-size: clamp(34px, 5.6vw, 72px); font-weight: 700; line-height: 1.08; letter-spacing: -.03em; max-width: 1000px; }
+  .hero .say span { display: block; opacity: .16; }
   .hero .say span + span { margin-top: .35em; }
   .hero .say .small { font-size: clamp(19px, 2.2vw, 26px); font-weight: 600; letter-spacing: -.01em; color: #c9cdd9; line-height: 1.35; max-width: 760px; margin-left: auto; margin-right: auto; }
 
@@ -129,39 +130,37 @@
   .rail-nav button:disabled { opacity: .35; cursor: default; }
 
   /* 4. Chapters: a large headline, and a picture that grows into place while it stays on screen. */
-  .chapter { height: 190vh; }
+  .chapter { height: 135vh; }
+  .chapter#picture { height: 190vh; }
   .chapter .stage { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding: clamp(70px, 12vh, 120px) 24px 0; text-align: center; }
-  .chapter .head { max-width: 860px; opacity: clamp(0, calc(var(--p) * 5), 1); transform: translateY(calc((1 - min(var(--p) * 4, 1)) * 40px)); }
+  .chapter .head { max-width: 860px; }
   .chapter .head .eyebrow { color: var(--c); }
   .chapter .head p { color: var(--muted); font-size: clamp(17px, 1.9vw, 21px); line-height: 1.45; margin: 0 auto; max-width: 700px; }
   .chapter .head p b { color: var(--text); }
-  .chapter .media { position: relative; margin-top: clamp(26px, 5vh, 50px); width: min(1060px, 100%); flex: 1; min-height: 0; display: flex; justify-content: center; align-items: flex-start;
-    transform: translateY(calc((1 - min(var(--p) * 2.2, 1)) * 30vh)) scale(calc(.84 + min(var(--p) * 2.2, 1) * .16)); transform-origin: 50% 0;
-    opacity: clamp(0, calc(var(--p) * 4), 1); }
+  .chapter .media { position: relative; margin-top: clamp(26px, 5vh, 50px); width: min(1060px, 100%); flex: 1; min-height: 0; display: flex; justify-content: center; align-items: flex-start; transform-origin: 50% 0; }
   .chapter .media img { max-height: calc(100svh - 330px); width: auto; border-radius: 14px; border: 1px solid var(--line); box-shadow: 0 40px 100px rgba(0,0,0,.55); }
   .chapter .media .pair { display: flex; gap: 3%; align-items: flex-end; justify-content: center; max-height: calc(100svh - 330px); }
   .chapter .media .pair img { max-height: calc(100svh - 330px); min-width: 0; }
-  .chapter .media .pair .ph { width: auto; max-height: calc(100svh - 330px); border-radius: 26px; border: 6px solid #050608; transform: translateY(calc((1 - min(var(--p) * 2, 1)) * 18vh)); }
+  .chapter .media .pair .ph { width: auto; max-height: calc(100svh - 330px); border-radius: 26px; border: 6px solid #050608; }
   @media (max-width: 700px) { .chapter .media .pair .ph { border-width: 3px; border-radius: 14px; } }
 
   /* The colour pad chapter */
   .pad { display: inline-flex; gap: clamp(14px, 2.4vw, 26px); padding: clamp(14px, 2vw, 22px) clamp(18px, 2.6vw, 30px); background: #8e8f96; border-radius: 999px; box-shadow: 0 30px 70px rgba(0,0,0,.5); }
-  .pad .k { width: clamp(54px, 8vw, 92px); aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center;
-    transform: translateY(calc((1 - min(max(var(--p) * 3 - var(--i) * .35, 0), 1)) * 120px)) scale(calc(.6 + min(max(var(--p) * 3 - var(--i) * .35, 0), 1) * .4)); }
+  .pad .k { width: clamp(54px, 8vw, 92px); aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; }
   .pad .k svg { width: 46%; height: 46%; }
   .pad .g { background: var(--green); } .pad .b { background: var(--blue); } .pad .y { background: var(--yellow); } .pad .r { background: var(--red); }
-  .legend { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-top: 46px; max-width: 900px; text-align: left; opacity: clamp(0, calc(var(--p) * 3 - 1.2), 1); }
+  .legend { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-top: 46px; max-width: 900px; text-align: left; }
   .legend div { border-top: 3px solid var(--c); padding-top: 12px; color: var(--muted); font-size: 15px; }
   .legend b { display: block; color: var(--text); font-size: 17px; }
   @media (max-width: 700px) { .legend { grid-template-columns: 1fr 1fr; } }
 
   /* The picture chapter: one pixel-art scene, from sharp pixels to a CRT. */
-  .crt-wrap { width: min(860px, 88vw, calc((100vh - 480px) * 4 / 3)); width: min(860px, 88vw, calc((100svh - 480px) * 4 / 3)); min-width: 260px; position: relative; }
+  .crt-wrap { --k: 0; width: min(860px, 88vw, calc((100vh - 480px) * 4 / 3)); width: min(860px, 88vw, calc((100svh - 480px) * 4 / 3)); min-width: 260px; position: relative; }
   .crt { position: relative; aspect-ratio: 4 / 3; margin: 0 auto; overflow: hidden; background: #000;
     border-radius: calc(var(--k) * 6%) / calc(var(--k) * 8%);
     box-shadow: 0 0 0 calc(var(--k) * 18px) #24252c, 0 0 0 calc(var(--k) * 20px) #3a3c46, 0 40px 100px rgba(0,0,0,.6); }
   .crt canvas { width: 100%; height: 100%; display: block; image-rendering: pixelated; image-rendering: crisp-edges;
-    filter: saturate(calc(1 + var(--k) * .25)) brightness(calc(1 + var(--k) * .12)) blur(calc(var(--k) * .6px)); transform: scale(calc(1 + var(--k) * .02)); }
+    filter: saturate(calc(1 + var(--k) * .25)) brightness(calc(1 + var(--k) * .12)); }
   .crt::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: var(--k);
     background: repeating-linear-gradient(to bottom, rgba(0,0,0,.42) 0 2px, transparent 2px 4px); mix-blend-mode: multiply; }
   .crt::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: var(--k);
@@ -234,7 +233,7 @@
   footer p { margin: 0 0 6px; max-width: 700px; }
 
   /* Things that fade and rise in as they scroll into view, one after another. */
-  .reveal { opacity: 0; transform: translateY(30px); transition: opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1); transition-delay: calc(var(--n, 0) * 70ms); }
+  .reveal { opacity: 0; transform: translateY(20px); transition: opacity .5s ease, transform .5s cubic-bezier(.2,.7,.2,1); transition-delay: calc(var(--n, 0) * 40ms); }
   .reveal.shown { opacity: 1; transform: none; }
   .console.shown img { animation: bob 6s ease-in-out infinite; animation-delay: calc(var(--n, 0) * -.7s); }
   @keyframes bob { 50% { transform: translateY(-8px); } }
@@ -242,10 +241,12 @@
   /* Reduce Motion: no scenes that hold the screen, everything simply in place. */
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    .scene { --p: 1 !important; height: auto !important; margin-top: 0 !important; }
+    .scene { height: auto !important; }
+    .mv { opacity: 1 !important; transform: none !important; }
+    .hero .dim { display: none; }
+    .hero .say span { opacity: 1; }
     .stage { position: relative; height: auto; min-height: 0; padding-bottom: 80px !important; }
-    .hero .devices { position: relative; left: auto; transform: none; filter: none; margin: 50px auto 0; }
-    .hero .copy { opacity: 1; transform: none; }
+    .hero .devices { position: relative; left: auto; margin: 50px auto 0; }
     .hero .say { position: relative; inset: auto; padding: 100px 24px 0; }
     .chapter .media img, .chapter .media .pair, .chapter .media .pair img { max-height: 70vh; }
     .reveal { opacity: 1; transform: none; transition: none; }
@@ -272,8 +273,8 @@
 <!-- 1. Hero -->
 <section class="scene hero" id="top">
   <div class="stage">
-    <div class="glow"></div>
-    <div class="copy">
+    <div class="glow mv"></div>
+    <div class="copy mv">
       <img class="icon" src="images/app-icon.png" alt="Snolly Pixels app icon">
       <h1>Snolly Pixels</h1>
       <p class="lead">Your retro games, <span class="grad">on every screen you own.</span></p>
@@ -282,16 +283,17 @@
         <a class="btn ghost" href="#technology">Our own emulators</a>
       </div>
     </div>
-    <div class="devices">
+    <div class="devices mv">
       <div class="mac"><img src="images/screens/mac.jpg" alt="The Snolly Pixels library on the Mac: a sidebar of consoles, a grid of games with box art, and the row of four coloured buttons in the toolbar" loading="eager"></div>
-      <div class="phone"><img src="images/screens/iphone.jpg" alt="The library on an iPhone, grouped by console" loading="eager"></div>
+      <div class="phone mv"><img src="images/screens/iphone.jpg" alt="The library on an iPhone, grouped by console" loading="eager"></div>
     </div>
-    <div class="say">
+    <div class="dim mv"></div>
+    <div class="say mv">
       <p>
-        <span style="--i:0">One Games folder.</span>
-        <span style="--i:1">Every screen you own.</span>
-        <span style="--i:2">Saves that follow you.</span>
-        <span style="--i:3" class="small">Snolly Pixels finds the classic games you own, dresses them in box art, and plays them on your Mac, iPhone, iPad and Apple TV, with emulators we wrote ourselves.</span>
+        <span class="mv">One Games folder.</span>
+        <span class="mv">Every screen you own.</span>
+        <span class="mv">Saves that follow you.</span>
+        <span class="mv small">Snolly Pixels finds the classic games you own, dresses them in box art, and plays them on your Mac, iPhone, iPad and Apple TV, with emulators we wrote ourselves.</span>
       </p>
     </div>
   </div>
@@ -320,30 +322,30 @@
 <!-- 4. Chapters -->
 <section class="scene chapter" id="library" style="--c:var(--green)">
   <div class="stage">
-    <div class="head">
+    <div class="head mv">
       <p class="eyebrow">Library</p>
       <h2>Your shelf, in your order.</h2>
       <p>Drop your games in one folder and they're sorted by console. Group them into <b>shelves per console</b>, and sort by <b>name, year or maker</b>, from the Atari 2600 in 1977 to the Game Boy Advance in 2001.</p>
     </div>
-    <div class="media"><img src="images/screens/mac-grouped.jpg" alt="The Mac library grouped by console, with each console's maker and year in its header" loading="lazy"></div>
+    <div class="media mv"><img src="images/screens/mac-grouped.jpg" alt="The Mac library grouped by console, with each console's maker and year in its header" loading="lazy"></div>
   </div>
 </section>
 
 <section class="scene chapter" id="design" style="--c:var(--blue)">
   <div class="stage">
-    <div class="head">
+    <div class="head mv">
       <p class="eyebrow">Design</p>
       <h2>Four colours. One row of buttons.</h2>
       <p>The toolbar is the row of round buttons from the app icon, each with one job, and the same four colours run through the whole app.</p>
     </div>
-    <div class="media" style="flex-direction:column;align-items:center">
+    <div class="media mv" style="flex-direction:column;align-items:center">
       <div class="pad" role="img" aria-label="The four round buttons: green, blue, yellow and red">
-        <span class="k g" style="--i:0"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg></span>
-        <span class="k b" style="--i:1"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg></span>
-        <span class="k y" style="--i:2"><svg viewBox="0 0 24 24" fill="none" stroke="#222" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg></span>
-        <span class="k r" style="--i:3"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="3"/><path d="M14.5 5v14"/></svg></span>
+        <span class="k g mv"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg></span>
+        <span class="k b mv"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg></span>
+        <span class="k y mv"><svg viewBox="0 0 24 24" fill="none" stroke="#222" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg></span>
+        <span class="k r mv"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="3"/><path d="M14.5 5v14"/></svg></span>
       </div>
-      <div class="legend">
+      <div class="legend mv">
         <div style="--c:var(--green)"><b>Search</b>A field slides out beside the row, on every device.</div>
         <div style="--c:var(--blue)"><b>View</b>Icons, cards or a list, and shelves per console.</div>
         <div style="--c:var(--yellow)"><b>Box art / Add</b>Find art on the Mac, add games on iPhone and iPad.</div>
@@ -355,23 +357,23 @@
 
 <section class="scene chapter" id="saves" style="--c:var(--yellow)">
   <div class="stage">
-    <div class="head">
+    <div class="head mv">
       <p class="eyebrow">Saves</p>
       <h2>Start on the Mac.<br>Finish on the TV.</h2>
       <p>Cartridge saves, four save-state slots with screenshots, and per-game options sync through <b>your own iCloud</b>. The newest copy wins, and every device picks up where you left off.</p>
     </div>
-    <div class="media"><div class="pair"><img src="images/screens/ipad.jpg" alt="The library on an iPad" loading="lazy"><img class="ph" src="images/screens/iphone.jpg" alt="The library on an iPhone" loading="lazy"></div></div>
+    <div class="media mv"><div class="pair"><img src="images/screens/ipad.jpg" alt="The library on an iPad" loading="lazy"><img class="ph mv" src="images/screens/iphone.jpg" alt="The library on an iPhone" loading="lazy"></div></div>
   </div>
 </section>
 
 <section class="scene chapter" id="picture" style="--c:var(--red)">
   <div class="stage">
-    <div class="head">
+    <div class="head mv">
       <p class="eyebrow">Picture</p>
       <h2>Pixels, the way you remember them.</h2>
       <p>Our own Metal renderer draws every frame: a <b>CRT television</b> for home consoles and arcade games, each handheld's own <b>LCD</b>, or <b>sharp pixels</b>. Pick one in Settings › Filters, with a live preview.</p>
     </div>
-    <div class="media">
+    <div class="media mv">
       <div class="crt-wrap">
         <div class="crt" id="crt"><canvas id="scene" width="128" height="96" aria-label="A made-up pixel-art landscape, drawn first with sharp pixels and then on a CRT television" role="img"></canvas></div>
         <div class="crt-label"><span id="lblSharp" class="on">Sharp pixels</span><span id="lblCrt">CRT</span></div>
@@ -382,12 +384,12 @@
 
 <section class="scene chapter" id="trophies" style="--c:var(--yellow)">
   <div class="stage">
-    <div class="head">
+    <div class="head mv">
       <p class="eyebrow">Achievements</p>
       <h2>Every trophy, on one shelf.</h2>
       <p>Earn <a href="https://retroachievements.org">RetroAchievements</a> in the built-in player, with unlock banners, progress and leaderboards. The <b>Trophy Room</b> shows what you're close to finishing, your masteries and how rare each one is.</p>
     </div>
-    <div class="media"><div class="pair"><img src="images/screens/mac-trophies.jpg" alt="The Trophy Room on the Mac" loading="lazy"><img class="ph" src="images/screens/iphone-trophies.jpg" alt="The Trophy Room on an iPhone" loading="lazy"></div></div>
+    <div class="media mv"><div class="pair"><img src="images/screens/mac-trophies.jpg" alt="The Trophy Room on the Mac" loading="lazy"><img class="ph mv" src="images/screens/iphone-trophies.jpg" alt="The Trophy Room on an iPhone" loading="lazy"></div></div>
   </div>
 </section>
 
@@ -565,22 +567,46 @@
   }, { rootMargin: "0px 0px -8% 0px" });
   document.querySelectorAll(".reveal").forEach(el => still ? el.classList.add("shown") : seen.observe(el));
 
-  // Scenes: --p runs from 0 (the scene's top reaches the top of the window) to 1 (its stage is about to leave).
-  const scenes = [...document.querySelectorAll(".scene")];
-  const crt = document.querySelector(".crt-wrap"), sharp = document.getElementById("lblSharp"), crtLbl = document.getElementById("lblCrt");
-  let queued = false;
+  // Scenes. Everything here moves with transform and opacity only.
+  const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const hero = $(".hero"), HX = {
+    glow: $(".glow", hero), copy: $(".copy", hero), devices: $(".devices", hero), phone: $(".phone", hero),
+    dim: $(".dim", hero), say: $(".say", hero), lines: [...hero.querySelectorAll(".say span")] };
+  const chapters = [...document.querySelectorAll(".chapter")].map(c => ({
+    el: c, head: $(".head", c), media: $(".media", c), ph: $(".ph", c), keys: [...c.querySelectorAll(".pad .k")], legend: $(".legend", c) }));
+  const crt = $(".crt-wrap"), sharp = document.getElementById("lblSharp"), crtLbl = document.getElementById("lblCrt");
+  let lastK = -1, queued = false;
+  const set = (el, o, t) => { if (!el) return; el.style.opacity = o; if (t !== undefined) el.style.transform = t; };
+
   function update() {
     queued = false;
     const h = innerHeight;
-    for (const s of scenes) {
-      const r = s.getBoundingClientRect();
-      if (r.bottom < -h || r.top > 2 * h) continue;
-      const p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - h)));
-      s.style.setProperty("--p", p.toFixed(4));
-      if (s.id === "picture") {
-        const k = Math.min(1, Math.max(0, (p - .35) / .3));
-        crt.style.setProperty("--k", k.toFixed(3));
-        sharp.classList.toggle("on", k < .5); crtLbl.classList.toggle("on", k >= .5);
+    // The opening: the picture rises (0-.28), then fades back (.3-.45) while the lines light up (.42-1).
+    let r = hero.getBoundingClientRect();
+    if (r.bottom > 0) {
+      const p = cl(-r.top / Math.max(1, r.height - h)), rise = cl(p * 3.6), back = cl((p - .3) * 6.6);
+      set(HX.glow, cl(1 - p * 3));
+      set(HX.copy, cl(1 - p * 4.5), `translate3d(0,${(-p * 400).toFixed(1)}px,0) scale(${(1 - p * .4).toFixed(4)})`);
+      set(HX.devices, 1, `translate3d(-50%,${((1 - rise) * 52).toFixed(2)}%,0) scale(${(.78 + rise * .22 + cl((p - .3) * 2) * .1).toFixed(4)})`);
+      set(HX.phone, cl(p * 6), `translate3d(${((1 - cl(p * 4)) * 60).toFixed(2)}%,0,0)`);
+      set(HX.dim, back);
+      set(HX.say, cl((p - .36) * 9));
+      HX.lines.forEach((l, i) => set(l, cl((p - .42) * 7.5 - i * 1.05 - .1, .16)));
+    }
+    // Chapters: everything slides into place while the chapter scrolls in, so it's all there by the time it stops.
+    for (const c of chapters) {
+      r = c.el.getBoundingClientRect();
+      if (r.top > h || r.bottom < 0) continue;
+      const e = cl((h - r.top) / (h * .85));
+      set(c.head, cl(e * 1.6), `translate3d(0,${((1 - e) * 40).toFixed(1)}px,0)`);
+      set(c.media, cl(e * 1.4), `translate3d(0,${((1 - e) * 12).toFixed(2)}vh,0) scale(${(.9 + e * .1).toFixed(4)})`);
+      if (c.ph) set(c.ph, 1, `translate3d(0,${((1 - e) * 10).toFixed(2)}vh,0)`);
+      c.keys.forEach((k, i) => { const t = cl(e * 1.8 - i * .2); set(k, 1, `translate3d(0,${((1 - t) * 80).toFixed(1)}px,0) scale(${(.6 + t * .4).toFixed(4)})`); });
+      if (c.legend) set(c.legend, cl(e * 2 - 1));
+      if (c.el.id === "picture") {
+        const p = cl(-r.top / Math.max(1, r.height - h)), k = Math.round(cl((p - .15) / .5) * 50) / 50;
+        if (k !== lastK) { lastK = k; crt.style.setProperty("--k", k); sharp.classList.toggle("on", k < .5); crtLbl.classList.toggle("on", k >= .5); }
       }
     }
   }
