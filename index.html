@@ -305,7 +305,7 @@
       <ul class="points">
         <li style="--c:var(--green)"><b>Name:</b> A to Z, the way you'd look for it.</li>
         <li style="--c:var(--blue)"><b>Year:</b> from the Atari 2600 in 1977 to the Game Boy Advance in 2001.</li>
-        <li style="--c:var(--yellow)"><b>Manufacturer:</b> Atari, NEC, Nintendo and Sega, each under its own label.</li>
+        <li style="--c:var(--yellow)"><b>Manufacturer:</b> each maker's consoles together, under its own label.</li>
         <li style="--c:var(--red)"><b>Rounded cards</b> in the sidebar, with a green bar on what you're looking at.</li>
       </ul>
     </div>
@@ -379,31 +379,31 @@
     <p class="intro">Each console runs on Snolly Pixels's own emulator for it. The same core builds ship on every device, so a save state made on one plays on all the others.</p>
     <div class="consoles">
       <div class="mk">
-        <div class="maker"><span class="stripe"><i></i><i></i><i></i><i></i></span>Atari</div>
+        <div class="maker"><span class="stripe"><i></i><i></i><i></i><i></i></span></div>
         <div class="row">
           <div class="console"><img src="images/consoles/atari2600.png" alt=""><strong>Atari 2600</strong><small>Snolly</small><em>1977</em></div>
         </div>
       </div>
       <div class="mk">
-        <div class="maker"><span class="stripe"><i></i><i></i><i></i><i></i></span>NEC</div>
+        <div class="maker"><span class="stripe"><i></i><i></i><i></i><i></i></span></div>
         <div class="row">
           <div class="console"><img src="images/consoles/pcengine.png" alt=""><strong>PC Engine / TurboGrafx-16</strong><small>Snolly</small><em>1987</em></div>
           <div class="console"><img src="images/consoles/supergrafx.png" alt=""><strong>SuperGrafx</strong><small>Snolly</small><em>1989</em></div>
         </div>
       </div>
       <div class="mk">
-        <div class="maker"><span class="stripe"><i></i><i></i><i></i><i></i></span>Nintendo</div>
+        <div class="maker"><span class="stripe"><i></i><i></i><i></i><i></i></span></div>
         <div class="row">
           <div class="console"><img src="images/consoles/nes.png" alt=""><strong>NES / Famicom</strong><small>Snolly</small><em>1983</em></div>
           <div class="console"><img src="images/consoles/fds.png" alt=""><strong>Famicom Disk System</strong><small>Snolly · your BIOS</small><em>1986</em></div>
           <div class="console"><img src="images/consoles/gb.png" alt=""><strong>Game Boy</strong><small>Snolly</small><em>1989</em></div>
-          <div class="console"><img src="images/consoles/snes.png" alt=""><strong>Super Nintendo</strong><small>Snolly</small><em>1990</em></div>
+          <div class="console"><img src="images/consoles/snes.png" alt=""><strong>Super NES / Super Famicom</strong><small>Snolly</small><em>1990</em></div>
           <div class="console"><img src="images/consoles/gbc.png" alt=""><strong>Game Boy Color</strong><small>Snolly</small><em>1998</em></div>
           <div class="console"><img src="images/consoles/gba.png" alt=""><strong>Game Boy Advance</strong><small>Snolly</small><em>2001</em></div>
         </div>
       </div>
       <div class="mk">
-        <div class="maker"><span class="stripe"><i></i><i></i><i></i><i></i></span>Sega</div>
+        <div class="maker"><span class="stripe"><i></i><i></i><i></i><i></i></span></div>
         <div class="row">
           <div class="console"><img src="images/consoles/sg-1000.png" alt=""><strong>SG-1000</strong><small>Snolly</small><em>1983</em></div>
           <div class="console"><img src="images/consoles/mastersystem.png" alt=""><strong>Master System</strong><small>Snolly</small><em>1985</em></div>
@@ -419,20 +419,20 @@
   <div class="wrap">
     <div class="eyebrow" style="color:var(--yellow)"><span class="stripe"><i></i><i></i><i></i><i></i></span>Our own cores</div>
     <h2>Eight emulators, written from scratch</h2>
-    <p class="intro">Every core is our own, written in plain C from public hardware documents, with no code from any other emulator. Each one is checked against community test suites and hundreds of real games, and runs a frame in well under a millisecond on Apple silicon.</p>
+    <p class="intro">Every core is our own, written in plain C from public hardware documents, with no code from any other emulator. Each one is checked against community test suites and real games, and runs a frame in well under a millisecond on Apple silicon.</p>
     <div class="cores">
       <article class="core" style="--c:var(--green)">
-        <header><img src="images/consoles/snes.png" alt=""><div><h3>Snolly SNES</h3><small>Super Nintendo / Super Famicom</small></div></header>
+        <header><img src="images/consoles/snes.png" alt=""><div><h3>Snolly SNES</h3><small>Super NES / Super Famicom</small></div></header>
         <ul>
-          <li><b>Enhancement chips without firmware files:</b> Super FX, SA-1, Cx4, DSP-1, S-DD1 and OBC1, so Star Fox, Yoshi's Island and Super Mario RPG play.</li>
-          <li><b>Its own sound boot program</b>, a tiny 64-byte replacement for Nintendo's.</li>
-          <li><b>464 games</b> swept through with no crashes or hangs.</li>
+          <li><b>Enhancement chips without firmware files:</b> Super FX, SA-1, Cx4, DSP-1, S-DD1 and OBC1, the chips behind the system's best-known 3D and RPG games.</li>
+          <li><b>Its own sound boot program</b>, a tiny 64-byte replacement for the original.</li>
+          <li><b>Tested across a large game library</b> with no crashes or hangs.</li>
         </ul>
       </article>
       <article class="core" style="--c:var(--blue)">
         <header><img src="images/consoles/genesis.png" alt=""><div><h3>Snolly MD</h3><small>Mega Drive / Genesis</small></div></header>
         <ul>
-          <li><b>366 games</b> tested start to finish, with no crashes and no clipped audio.</li>
+          <li><b>Tested across a large game library</b>, with no crashes and no clipped audio.</li>
           <li><b>Six-button pads</b> and the EEPROM saves used by EA, Acclaim and Codemasters games.</li>
           <li><b>Fast:</b> a frame takes about a quarter of a millisecond on a Mac.</li>
         </ul>
@@ -441,16 +441,16 @@
         <header><img src="images/consoles/gb.png" alt=""><div><h3>Snolly GB</h3><small>Game Boy and Game Boy Color</small></div></header>
         <ul>
           <li><b>Passes every blargg test</b>, and draws the dmg-acid2 and cgb-acid2 test images pixel for pixel.</li>
-          <li><b>No boot ROM needed.</b> All 257 games in our library start with a correct picture.</li>
-          <li><b>The MBC3 real-time clock</b> that Pokémon Gold and Silver use for day and night.</li>
+          <li><b>No boot ROM needed.</b> Every game in our library starts with a correct picture.</li>
+          <li><b>The MBC3 real-time clock</b>, for games that follow the time of day.</li>
         </ul>
       </article>
       <article class="core" style="--c:var(--red)">
         <header><img src="images/consoles/gba.png" alt=""><div><h3>Snolly GBA</h3><small>Game Boy Advance</small></div></header>
         <ul>
-          <li><b>Its own BIOS</b>, so Nintendo's is never needed.</li>
+          <li><b>Its own BIOS</b>, so the original is never needed.</li>
           <li><b>Passes the jsmolka ARM, Thumb, memory and save tests</b>, and 10,000 random instruction checks per FuzzARM test.</li>
-          <li><b>All 213 games</b> in our library run without a crash, with EEPROM, SRAM and Flash saves.</li>
+          <li><b>Every game in our library</b> runs without a crash, with EEPROM, SRAM and Flash saves.</li>
         </ul>
       </article>
       <article class="core" style="--c:var(--green)">
@@ -458,7 +458,7 @@
         <ul>
           <li><b>Every CPU, PPU and APU test passes</b> (37, 41 and 25 of them), and nestest matches the reference log line for line, all 8,991.</li>
           <li><b>The Famicom Disk System</b> swaps disk sides for you, with your own BIOS.</li>
-          <li><b>Konami's VRC7 FM sound</b> and the <b>Zapper</b> light gun.</li>
+          <li><b>Konami's VRC7 FM sound</b> and the <b>light gun</b>.</li>
         </ul>
       </article>
       <article class="core" style="--c:var(--blue)">
@@ -466,13 +466,13 @@
         <ul>
           <li><b>Z80 exerciser tests ZEXDOC and ZEXALL: zero errors.</b></li>
           <li><b>The FM Sound Unit</b>, for the Japanese FM music in games such as Phantasy Star.</li>
-          <li><b>No BIOS needed.</b> All 197 games in our library start with a correct picture.</li>
+          <li><b>No BIOS needed.</b> Every game in our library starts with a correct picture.</li>
         </ul>
       </article>
       <article class="core" style="--c:var(--yellow)">
         <header><img src="images/consoles/pcengine.png" alt=""><div><h3>Snolly PCE</h3><small>PC Engine / TurboGrafx-16 and SuperGrafx</small></div></header>
         <ul>
-          <li><b>Every HuCard in our library loads</b>, 103 of 103, with sound.</li>
+          <li><b>Every HuCard in our library loads</b>, with sound.</li>
           <li><b>Multitap support</b> for up to five players.</li>
           <li><b>Tuned for Apple chips:</b> the average frame went from 0.42 to 0.27 ms.</li>
         </ul>
@@ -482,7 +482,7 @@
         <ul>
           <li><b>Pitfall II's DPC chip</b>, with its three-voice music.</li>
           <li><b>The Supercharger</b>, worked out from the game images themselves, as no documentation could be found.</li>
-          <li><b>Paddles switch on automatically</b> for the 17 paddle games, with NTSC, PAL and SECAM colours.</li>
+          <li><b>Paddles switch on automatically</b> for paddle games, with NTSC, PAL and SECAM colours.</li>
         </ul>
       </article>
     </div>
