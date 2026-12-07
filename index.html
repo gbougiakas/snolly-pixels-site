@@ -130,7 +130,7 @@
   .legend b { color: var(--text); }
   .key { width: 30px; height: 30px; border-radius: 50%; flex: none; display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 14px; }
   .key.g { background: var(--green); } .key.b { background: var(--blue); } .key.y { background: var(--yellow); color: #222; } .key.r { background: var(--red); }
-  .key.sel { width: 40px; height: 22px; border-radius: 11px; background: var(--shell); }
+  .key.sel { width: 46px; height: 28px; border-radius: 14px; background: var(--shell); display: grid; place-items: center; }
 
   /* Feature cards */
   .grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
@@ -270,14 +270,14 @@
     </div>
     <div class="pad-card reveal">
       <div class="pad" role="img" aria-label="The toolbar's four round buttons in a row, green, blue, yellow and red, on a grey plate">
-        <span class="k g">⌕</span><span class="k b">▦</span><span class="k y">↓</span><span class="k r">ℹ</span>
+        <span class="k g"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg></span><span class="k b"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg></span><span class="k y"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#222" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg></span><span class="k r"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="3"/><path d="M14.5 5v14"/></svg></span>
       </div>
       <div class="legend">
-        <div><span class="key g"></span><b>Search</b></div>
-        <div><span class="key b"></span><b>View</b></div>
-        <div><span class="key y"></span><b>Scrape / Add</b></div>
-        <div><span class="key r"></span><b>Details / Settings</b></div>
-        <div style="grid-column:1/-1"><span class="key sel"></span><span><b>Sidebar</b>: show or hide the sidebar</span></div>
+        <div><span class="key g"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg></span><b>Search</b></div>
+        <div><span class="key b"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg></span><b>View</b></div>
+        <div><span class="key y"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#222" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg></span><b>Scrape / Add</b></div>
+        <div><span class="key r"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="3"/><path d="M14.5 5v14"/></svg></span><b>Details / Settings</b></div>
+        <div style="grid-column:1/-1"><span class="key sel"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#c4c6c8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="3"/><path d="M9.5 5v14"/></svg></span><span><b>Sidebar</b>: show or hide the sidebar</span></div>
       </div>
     </div>
   </div>
