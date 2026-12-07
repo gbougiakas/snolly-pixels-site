@@ -47,9 +47,10 @@
   <table>
     <tr><th>Service</th><th>When</th><th>What is sent</th></tr>
     <tr><td><a href="https://www.screenscraper.fr">ScreenScraper</a></td><td>When you scrape art and details, with your own ScreenScraper login</td><td>Your ScreenScraper login, and the game's file name, size and checksum (CRC or MD5), to find the game. Art is then downloaded from it.</td></tr>
+    <tr><td><a href="https://github.com/libretro-thumbnails">Libretro Thumbnails</a> on GitHub</td><td>When you scrape art (no account needed)</td><td>Nothing about you: the app downloads each console's list of pictures from GitHub's API about once a week, then the pictures for your games by their release names. Like any website, GitHub sees your network address. GitHub's own <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">privacy statement</a> applies.</td></tr>
     <tr><td><a href="https://thegamesdb.net">TheGamesDB</a></td><td>When you scrape, with your own API key</td><td>Your API key and the game's name. Art is then downloaded from it.</td></tr>
     <tr><td><a href="https://retroachievements.org">RetroAchievements</a></td><td>Only if you sign in, while you play</td><td>Your user name (your password once, at sign-in; afterwards only the token RetroAchievements returns), a checksum of the game you start, and the achievements and leaderboard entries you earn. RetroAchievements' own <a href="https://retroachievements.org/terms">terms and privacy policy</a> apply.</td></tr>
-    <tr><td>Apple iCloud</td><td>If iCloud is on for the app</td><td>Your library, art, saves and settings, to your own private iCloud storage.</td></tr>
+    <tr><td>Apple iCloud</td><td>If iCloud is on for the app</td><td>Your library, art, saves and settings, to your own private iCloud storage. If you sign in to RetroAchievements, also your user name and its sign-in token (encrypted; never your password), so your Apple TV can sign in too.</td></tr>
     <tr><td>libretro build server (Mac only)</td><td>When you download or update RetroArch in Settings</td><td>A normal download request.</td></tr>
   </table>
   <p>Each service sees your IP address, as with any internet request. Turning on "Local only" in the scraping settings stops all scraping requests.</p>
