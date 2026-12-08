@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Press kit — Snolly Pixels</title>
-<meta name="description" content="Press kit for Snolly Pixels, the retro game library and player for Mac, iPhone, iPad and Apple TV: fact sheet, descriptions, screenshots and icon.">
+<meta name="description" content="Press kit for Snolly Pixels, the retro game library and player for Mac, iPhone, iPad and Apple TV: fact sheet, descriptions, video, screenshots and icon.">
 <meta property="og:title" content="Snolly Pixels press kit">
 <meta property="og:image" content="https://pixels.snolly.fun/images/screens/mac.jpg">
 <link rel="icon" href="images/app-icon.png">
@@ -38,6 +38,13 @@
   .btn { display: inline-block; padding: 11px 20px; border-radius: 999px; font-weight: 600; text-decoration: none; margin: 6px 8px 6px 0; }
   .btn.primary { background: var(--green); color: #fff; }
   .btn.ghost { border: 1px solid var(--line); background: var(--panel); }
+  .films { display: grid; grid-template-columns: 16fr 5fr; gap: 20px; align-items: end; margin-top: 16px; }
+  .films figure { margin: 0; }
+  .films video { width: 100%; display: block; border-radius: 10px; border: 1px solid var(--line); background: #000; }
+  .films figure:first-child video { aspect-ratio: 16 / 9; }
+  .films figure:last-child video { aspect-ratio: 9 / 16; }
+  .films figcaption { font-size: 14px; color: var(--muted); margin-top: 6px; }
+  @media (max-width: 640px) { .films { grid-template-columns: 1fr; } .films figure:last-child { max-width: 260px; } }
   .shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; margin-top: 16px; }
   .shots a { display: block; text-decoration: none; font-size: 14px; color: var(--muted); }
   .shots img { width: 100%; height: 150px; object-fit: cover; object-position: top; border-radius: 10px; border: 1px solid var(--line); margin-bottom: 6px; background: #000; }
@@ -52,7 +59,7 @@
   <h1>Press kit</h1>
   <p>Everything you need to write about Snolly Pixels. Questions, interviews or a code for the full app: <a href="mailto:info@snolly.fun">info@snolly.fun</a>.</p>
   <p>
-    <a class="btn primary" href="press/snolly-pixels-press-kit.zip">Download the press kit (icon and screenshots, 1.5 MB)</a>
+    <a class="btn primary" href="press/snolly-pixels-press-kit.zip">Download the press kit (icon, screenshots and video, 7.3 MB)</a>
     <a class="btn ghost" href="https://testflight.apple.com/join/5bYjMQNr">Try the beta on TestFlight</a>
   </p>
 
@@ -92,6 +99,19 @@
     <li><b>RetroAchievements</b> on every device, with hardcore mode, a Trophy Room and a player profile.</li>
     <li><b>Private:</b> no ads, tracking, analytics or server.</li>
   </ul>
+
+  <h2>Video</h2>
+  <p>A game added on the Mac turns up on the iPad, the iPhone and the Apple TV. 27 seconds, captions on screen, with original music. Free to use in articles and videos about the app.</p>
+  <div class="films">
+    <figure>
+      <video controls playsinline preload="none" poster="images/sync-poster.jpg"><source src="video/sync.mp4" type="video/mp4"></video>
+      <figcaption><a href="video/sync.mp4" download="Snolly Pixels sync 16x9.mp4">Download 16:9</a> · 1920 × 1080, 3 MB · for articles, YouTube and X</figcaption>
+    </figure>
+    <figure>
+      <video controls playsinline preload="none" poster="images/sync-poster-vertical.jpg"><source src="video/sync-vertical.mp4" type="video/mp4"></video>
+      <figcaption><a href="video/sync-vertical.mp4" download="Snolly Pixels sync 9x16.mp4">Download 9:16</a> · 1080 × 1920, 3 MB · for Reels, Shorts and TikTok</figcaption>
+    </figure>
+  </div>
 
   <h2>Screenshots</h2>
   <p>Click a picture for the full size. The games in them are made up for the screenshots.</p>
