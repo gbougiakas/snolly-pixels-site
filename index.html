@@ -177,6 +177,21 @@
     .gallery figure:nth-child(n+2), .trophies figure:nth-child(n+2) { max-width: 360px; margin: 0 auto; }
   }
 
+  .profile { display: grid; gap: 26px; margin-top: 10px; grid-template-columns: 3fr 0.62fr; align-items: end; }
+  .profile figure, .details figure { margin: 0; }
+  .profile img, .details img { width: 100%; display: block; border-radius: 12px; border: 1px solid var(--line); box-shadow: 0 24px 60px rgba(0,0,0,.45); }
+  .profile figcaption, .details figcaption { color: var(--muted); font-size: 14px; margin-top: 10px; text-align: center; }
+  .details { display: grid; gap: 28px; margin-top: 40px; grid-template-columns: 1fr 1fr; align-items: start; }
+  .details .bars { display: grid; gap: 12px; }
+  .details .bars img { border-radius: 10px; box-shadow: 0 12px 30px rgba(0,0,0,.35); }
+  .details .phones { display: grid; gap: 22px; grid-template-columns: 1fr 1fr; }
+  .details .card h3 { font-size: 18px; }
+  .details .cards { display: grid; gap: 16px; }
+  @media (max-width: 860px) {
+    .profile, .details { grid-template-columns: 1fr; }
+    .profile figure:nth-child(2) { max-width: 300px; margin: 0 auto; }
+  }
+
   /* Roadmap */
   .cores { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); }
   .core { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px 24px 20px; border-top: 4px solid var(--c, var(--green)); }
@@ -225,6 +240,7 @@
       <a href="#features">Features</a>
       <a href="#devices">Devices</a>
       <a href="#trophies">Trophies</a>
+      <a href="#profile">Profile</a>
       <a href="#consoles">Consoles</a>
       <a href="#cores">Cores</a>
       <a href="#roadmap">Roadmap</a>
@@ -246,10 +262,10 @@
       <span class="btn ghost">Coming to the App Store</span>
     </div>
     <div class="stage">
-      <div class="mac"><img src="images/screens/mac.jpg" alt="The Snolly Pixels library on the Mac: rounded sidebar of consoles, a grid of games with box art, and the row of four coloured buttons in the toolbar" loading="eager"></div>
+      <div class="mac"><img src="images/screens/mac.jpg" alt="The Snolly Pixels library on the Mac: a sidebar with All Games, Profile, Recently Played, Achievements, Favorites and the consoles, shelves of games with box art by console, and the row of four coloured buttons in the toolbar" loading="eager"></div>
       <div class="phone"><img src="images/screens/iphone.jpg" alt="The library on an iPhone, grouped by console" loading="eager"></div>
     </div>
-    <p class="caption">The library on the Mac and iPhone. The games in these pictures are made up for the screenshots; with your own games, box art and details come from ScreenScraper, Libretro Thumbnails and TheGamesDB.</p>
+    <p class="caption">The library on the Mac and iPhone. The games in these pictures are made up for the screenshots; with your own games, box art and details come from Libretro Thumbnails and the libretro database, and from ScreenScraper if you sign in with your own account.</p>
     <div class="numbers">
       <div class="number" style="--c:var(--green)"><b>13</b><span>consoles on our own emulators</span></div>
       <div class="number" style="--c:var(--blue)"><b>4</b><span>kinds of Apple device</span></div>
@@ -292,7 +308,7 @@
     <div class="reveal">
       <div class="eyebrow" style="color:var(--blue)"><span class="stripe"><i></i><i></i><i></i><i></i></span>Your shelf, your order</div>
       <h2>Group by console. Sort by name, year or maker.</h2>
-      <p class="intro" style="margin-bottom:24px">Turn on <b>Group by Console</b> and All Games and Favorites become shelves, one per console, each with a header that stays at the top as you scroll. The sidebar and the shelves follow the same order.</p>
+      <p class="intro" style="margin-bottom:24px">With <b>Group By</b>, All Games and Favorites become shelves, by console or by maker (the way it starts), each with a header that stays at the top as you scroll. The sidebar and the shelves follow the same order.</p>
       <ul class="points">
         <li style="--c:var(--green)"><b>Name:</b> A to Z, the way you'd look for it.</li>
         <li style="--c:var(--blue)"><b>Year:</b> from the Atari 2600 in 1977 to the Game Boy Advance in 2001.</li>
@@ -311,17 +327,20 @@
     <p class="intro">Written in Swift and SwiftUI from the ground up, with no web views and no ports. The emulators are our own, and the picture goes straight to the screen through our own Metal renderer. It's quick, it follows the system's look, and you can drive it with the keyboard, a mouse, touch, a Siri Remote or a game controller.</p>
     <div class="grid">
       <div class="card"><h3><span class="dot g">▦</span>One library, by console</h3><p>Scans your Games folder and sorts every game by console, with icon, card and list views, console shelves, favourites, search, sorting, multi-select and bulk edits.</p></div>
-      <div class="card"><h3><span class="dot b">✦</span>Box art and details</h3><p>Box art, title screens, screenshots, logos, descriptions, genres, players and release dates from ScreenScraper, matched by each game's file, with Libretro Thumbnails and TheGamesDB as well. No account needed. You can edit any detail and set your own cover.</p></div>
+      <div class="card"><h3><span class="dot b">✦</span>Box art and details</h3><p>Box art, title screens, screenshots and logos from Libretro Thumbnails, and genre, release date, developer, publisher and players from the libretro database, found by each game's file. Free, with no account, and new games get them by themselves. Sign in with your own free ScreenScraper account for descriptions, ratings and more art, on your own daily allowance, and choose in Settings where each piece comes from: pictures from Libretro keep ScreenScraper's daily allowance for the details. You can edit any detail and set your own cover.</p></div>
       <div class="card"><h3><span class="dot y">▶</span>Our own emulators</h3><p>Every built-in emulator is Snolly Pixels's own, written from scratch for the app, with no code from other emulators. They run without JIT, so it works on iPhone, iPad and Apple TV, and plays at full speed with no extra setup.</p></div>
       <div class="card"><h3><span class="dot r">☁</span>Saves that follow you</h3><p>Start a game on the Mac, carry on on the iPad, and finish it on the TV. Cartridge saves, save states with screenshots and emulator options all sync through your own iCloud, and the newest copy wins.</p></div>
-      <div class="card"><h3><span class="dot g">⟳</span>The same library everywhere</h3><p>Scrape once on the Mac and every device gets the covers. Favourites and edits sync both ways through CloudKit in your private iCloud database. No server and no account other than your Apple Account.</p></div>
+      <div class="card"><h3><span class="dot g">⟳</span>The same library everywhere</h3><p>Scrape once on the Mac and every device gets the covers. Favourites and edits sync both ways through CloudKit in your private iCloud database, and a small bar says what's being sent or received. No server and no account other than your Apple Account.</p></div>
       <div class="card"><h3><span class="dot b">⌕</span>Search everywhere</h3><p>Find a game by name on every device: from the green Y button on the Mac, iPhone and iPad, and from its own tab, right after Home, on the Apple TV.</p></div>
       <div class="card"><h3><span class="dot y">🎮</span>Controllers first</h3><p>Use any controller the system supports, or a plain USB/Bluetooth HID pad on the Mac. Browse the library with the d-pad and switch consoles with L and R. Shortcuts follow RetroArch's. iPhone and iPad show touch controls until a controller connects.</p></div>
-      <div class="card"><h3><span class="dot r">◐</span>Our own Metal renderer</h3><p>Each frame goes from the emulator to the screen through our own Metal renderer and shaders, picked for you: a CRT that glows brighter on HDR displays for the home consoles, and each handheld's original LCD, with its pixel grid and colours. Nothing to choose.</p></div>
+      <div class="card"><h3><span class="dot r">✚</span>Each console's own buttons</h3><p>The touch controls show the buttons the console's controller had, with their names: B and A on the NES, 1 and 2 on the Master System, II and I on the PC Engine, A B C and X Y Z with Mode on the Mega Drive, and FIRE, Select and Reset on the Atari 2600. In plain rows of our own, never a copy of anyone's controller.</p></div>
+      <div class="card"><h3><span class="dot g">📱</span>Your iPhone as a TV controller</h3><p>No controller to hand? Turn on iPhones as Controllers on the Apple TV, and choose Use as Apple TV Controller on your iPhone. Enter the 4-digit code once, and the phone plays as the next player, with the buttons of the console that's playing and a Menu button for the game menu.</p></div>
+      <div class="card"><h3><span class="dot b">★</span>Your player profile</h3><p>Games played, hours played, plays, consoles, achievements and save states, from every device. Climb ten titles, from Fresh Cartridge to Keeper of the Pixels, and see exactly what's left to unlock the next one.</p></div>
+      <div class="card"><h3><span class="dot r">◐</span>Our own Metal renderer</h3><p>Each frame goes from the emulator to the screen through our own Metal renderer and shaders, picked for you: a CRT that glows brighter on HDR displays for the home consoles, and each handheld's original LCD, with its pixel grid and colours. Nothing to choose, though you can pick another filter for any console in Settings.</p></div>
       <div class="card"><h3><span class="dot g">⏪</span>Play the way you like</h3><p>Four save-state slots with screenshots, auto-resume where you left off, rewind, fast-forward and per-game options. Frame pacing is tied to your display's refresh rate for smooth motion.</p></div>
       <div class="card"><h3><span class="dot b">⚙</span>Native everywhere</h3><p>Swift, SwiftUI and Metal on every device, with no JIT and no web views, so the same app follows the rules of the Mac, iPhone, iPad and Apple TV App Stores.</p></div>
       <div class="card"><h3><span class="dot y">🏆</span>RetroAchievements</h3><p>Earn <a href="https://retroachievements.org">RetroAchievements</a> in the built-in player on every device, with unlock banners, progress, leaderboards and hardcore mode. Sign in once and your other devices sign in through iCloud Keychain.</p></div>
-      <div class="card"><h3><span class="dot r">♥</span>Respects you</h3><p>Ships with free homebrew games, so you can try it before adding your own. No ads, no tracking and no analytics.</p></div>
+      <div class="card"><h3><span class="dot r">♥</span>Try it free</h3><p>The first 20 games you play are free, with every feature, on all your devices, and they stay free. One purchase unlocks every game. It also ships with free homebrew games, which don't count. No ads, no tracking and no analytics.</p></div>
     </div>
   </div>
 </section>
@@ -333,12 +352,12 @@
     <p class="intro">Your games live in a single folder in iCloud Drive, with a sub-folder per console. Each device reads it in the way that suits it best.</p>
     <div class="devices">
       <div class="device"><div class="bar" style="background:var(--green)"></div><h3>Mac</h3><p>The full library manager: scraping, editing and bulk actions. Games play in the built-in player, in a window or full screen.</p></div>
-      <div class="device"><div class="bar" style="background:var(--blue)"></div><h3>iPhone</h3><p>Your library in your pocket, with touch controls and Files app access. A game downloads from iCloud when you start it.</p></div>
+      <div class="device"><div class="bar" style="background:var(--blue)"></div><h3>iPhone</h3><p>Your library in your pocket, with touch controls and Files app access. A game downloads from iCloud when you start it. It's also a controller for the Apple TV.</p></div>
       <div class="device"><div class="bar" style="background:var(--yellow)"></div><h3>iPad</h3><p>Big box-art shelves, controller support and split-second resume: a portable console with your whole collection.</p></div>
-      <div class="device"><div class="bar" style="background:var(--red)"></div><h3>Apple TV</h3><p>The same library, synced over CloudKit, played from the sofa with a controller. Pick up from Continue Playing where you left off on any other device.</p></div>
+      <div class="device"><div class="bar" style="background:var(--red)"></div><h3>Apple TV</h3><p>The same library, synced over CloudKit, played from the sofa with a controller or your iPhone. Pick up from Continue Playing where you left off on any other device.</p></div>
     </div>
     <div class="gallery reveal">
-      <figure><img src="images/screens/ipad.jpg" alt="The library on an iPad: the logo heads a sidebar of rounded cards, and games are grouped by console" loading="lazy"><figcaption>iPad: shelves by console, sorted by manufacturer</figcaption></figure>
+      <figure><img src="images/screens/ipad.jpg" alt="The library on an iPad: the logo heads a sidebar with All Games, Profile, Recently Played, Achievements, Favorites and the consoles, and games sit on shelves grouped by maker and console" loading="lazy"><figcaption>iPad: shelves by maker and console</figcaption></figure>
       <figure><img src="images/screens/iphone.jpg" alt="The library on an iPhone with the row of four buttons" loading="lazy"><figcaption>iPhone</figcaption></figure>
     </div>
     <div class="tv-row reveal">
@@ -346,6 +365,7 @@
       <figure><img src="images/screens/tv-sidebar.jpg" alt="Apple TV sidebar with every console" loading="lazy"><figcaption>Apple TV: consoles</figcaption></figure>
       <figure><img src="images/screens/tv-detail.jpg" alt="A game's page on the Apple TV with Play and Favorite" loading="lazy"><figcaption>Apple TV: a game's page</figcaption></figure>
     </div>
+    <p class="caption"><b>The Apple TV and your iCloud storage.</b> The Apple TV can't open iCloud Drive, so for it your Mac, iPhone and iPad keep a second copy of each game in Snolly Pixels' own iCloud storage, and your games count twice towards your iCloud storage. The app asks once whether you have an Apple TV; without one, Keep Games for Apple TV stays off and no copies are made. You can change it any time in Settings.</p>
   </div>
 </section>
 
@@ -360,6 +380,58 @@
       <figure class="t-phone"><img src="images/screens/iphone-trophies.jpg" alt="The Trophy Room on an iPhone" loading="lazy"><figcaption>iPhone</figcaption></figure>
     </div>
     <p class="caption">The games and player shown are made up for these pictures; the app ships with no commercial games.</p>
+  </div>
+</section>
+
+<section id="profile">
+  <div class="wrap">
+    <div class="eyebrow" style="color:var(--blue)"><span class="stripe"><i></i><i></i><i></i><i></i></span>Your profile</div>
+    <h2>Every hour you've played, from every device</h2>
+    <p class="intro">Profile sits at the top of the sidebar, next to Recently Played, Achievements and Favorites. It adds up what you've played on the Mac, iPhone, iPad and Apple TV: games played, hours, plays, consoles, achievements and save states, and your most played games with the hours you've spent in each.</p>
+    <div class="profile reveal">
+      <figure><img src="images/screens/mac-profile.jpg" alt="The profile on the Mac: the title Sprite Wrangler with the progress to the next title, Chiptune Knight, then tiles for games played, hours, plays, consoles, achievements and save states, and the Most Played list" loading="lazy"><figcaption>Mac</figcaption></figure>
+      <figure><img src="images/screens/iphone-profile.jpg" alt="The profile on an iPhone" loading="lazy"><figcaption>iPhone</figcaption></figure>
+    </div>
+    <ul class="points" style="max-width:880px;margin:36px auto 0">
+      <li style="--c:var(--green)"><b>Ten titles to climb</b>, from Fresh Cartridge to Keeper of the Pixels, each with its own badge.</li>
+      <li style="--c:var(--blue)"><b>What's left, exactly:</b> the next title shows how many more games, hours, consoles and achievements it needs.</li>
+      <li style="--c:var(--yellow)"><b>Most Played</b>, with the hours and plays of each game, and <b>Recently Played</b> in the sidebar.</li>
+      <li style="--c:var(--red)"><b>Kept in your iCloud</b>, like your saves: no account and no server of ours.</li>
+    </ul>
+    <p class="caption">The games and figures shown are made up for these pictures.</p>
+  </div>
+</section>
+
+<section id="details">
+  <div class="wrap">
+    <div class="eyebrow" style="color:var(--green)"><span class="stripe"><i></i><i></i><i></i><i></i></span>The small things</div>
+    <h2>It tells you what it's doing</h2>
+    <p class="intro">Nothing happens out of sight. A small bar at the bottom of the window says what's being synced or fetched and how far it's got, and Settings shows how much of each service's allowance you've used.</p>
+    <div class="details reveal">
+      <div>
+        <div class="bars">
+          <img src="images/screens/bar-receive.jpg" alt="Bar: Receiving from iCloud, 24 games, 8 save states" loading="lazy">
+          <img src="images/screens/bar-send.jpg" alt="Bar: Sending to iCloud, 30 save states, 9 saves, play history, 15 of 40" loading="lazy">
+          <img src="images/screens/bar-scan.jpg" alt="Bar: Looking for new games" loading="lazy">
+          <img src="images/screens/bar-boxart.jpg" alt="Bar: Getting box art, 11 of 18" loading="lazy">
+        </div>
+        <div class="cards" style="margin-top:24px">
+          <div class="card"><h3><span class="dot g">☁</span>Syncing, out in the open</h3><p>Receiving from iCloud and Sending to iCloud say what's moving (games, save states, saves, play history) and count it down, so you know when it's safe to pick up the next device.</p></div>
+          <div class="card"><h3><span class="dot y">↻</span>Scrape Missing or Scrape Everything</h3><p>Scrape Missing fetches only what each game hasn't got, so box art you already have isn't downloaded again. Scrape Everything fetches it all again, and asks first.</p></div>
+          <div class="card"><h3><span class="dot r">▣</span>Asked once about the Apple TV</h3><p>The app asks whether you have an Apple TV. Without one, Keep Games for Apple TV stays off and your games don't take up iCloud storage twice.</p></div>
+        </div>
+      </div>
+      <div>
+        <div class="phones">
+          <figure><img src="images/screens/iphone-usage.jpg" alt="Settings, Scraping: ScreenScraper signed in, with bars for Used Today, 1,284 of 20,000, and Not Found Today, 37 of 2,000" loading="lazy"><figcaption>Your daily allowance, as you use it</figcaption></figure>
+          <figure><img src="images/screens/iphone-sources.jpg" alt="Settings, Scraping: Where Each Comes From, with Libretro or ScreenScraper picked for each kind of picture and detail, and a bar for TheGamesDB's monthly allowance" loading="lazy"><figcaption>Where each piece comes from</figcaption></figure>
+        </div>
+        <div class="cards" style="margin-top:24px">
+          <div class="card"><h3><span class="dot b">▮</span>Allowance bars</h3><p>ScreenScraper's requests today and TheGamesDB's for the month, with what's left and when it starts again. The bar turns yellow, then red, as you get close.</p></div>
+          <div class="card"><h3><span class="dot g">⇄</span>Pick the source</h3><p>Choose Libretro or ScreenScraper for each kind of picture and detail. Pictures from Libretro are free, which keeps ScreenScraper's allowance for descriptions and ratings: about one request per game instead of five.</p></div>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -492,7 +564,9 @@
       <div class="step"><span class="state done">Done</span><p><b>iCloud everywhere:</b> one Games folder, saves in iCloud Drive, and the library, games and saves on the Apple TV through CloudKit.</p></div>
       <div class="step"><span class="state done">Done</span><p><b>RetroAchievements</b> on every device, with hardcore mode, and an <b>Apple TV app</b> with Home, Continue Playing, consoles, search and game pages. The <b>Trophy Room</b> shows every achievement won, per console and game.</p></div>
       <div class="step"><span class="state done">Done</span><p><b>The look:</b> the row of four buttons, console shelves, sorting consoles by name, year or maker, and search on every device.</p></div>
-      <div class="step"><span class="state now">Next</span><p>The <b>TestFlight beta</b> and the <b>App Store</b> for Mac, iPhone, iPad and Apple TV.</p></div>
+      <div class="step"><span class="state done">Done</span><p><b>Play your way:</b> each console's own buttons on screen, the iPhone as an Apple TV controller, a screen filter per console, and the player profile with its ten titles.</p></div>
+      <div class="step"><span class="state done">Done</span><p><b>Box art and details for free:</b> Libretro Thumbnails and the libretro database by default, with ScreenScraper when you sign in with your own account.</p></div>
+      <div class="step"><span class="state now">Now</span><p>The <b>TestFlight beta</b> is running. Next, the <b>App Store</b> for Mac, iPhone, iPad and Apple TV.</p></div>
       <div class="step"><span class="state next">Later</span><p>More consoles (Atari 7800, Lynx, Neo Geo Pocket, WonderSwan and more), and heavier systems such as the PlayStation and N64 on newer devices.</p></div>
     </div>
 
@@ -512,7 +586,7 @@
   <div class="wrap">
     <div>
       <p><b style="color:var(--text)">Snolly Pixels</b>. © 2026 George Bougiakas. All rights reserved.</p>
-      <p>Game art and data from <a href="https://www.screenscraper.fr">ScreenScraper</a>, <a href="https://github.com/libretro-thumbnails">Libretro Thumbnails</a> and <a href="https://thegamesdb.net">TheGamesDB</a>. Achievements from <a href="https://retroachievements.org">RetroAchievements</a>. Emulation by Snolly Pixels's own cores and Metal renderer, written for the app.</p>
+      <p>Box art from <a href="https://github.com/libretro-thumbnails">Libretro Thumbnails</a> and game details from the <a href="https://github.com/libretro/libretro-database">libretro database</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>), both by the libretro community; more from <a href="https://www.screenscraper.fr">ScreenScraper</a> and <a href="https://thegamesdb.net">TheGamesDB</a> when you turn them on. Achievements from <a href="https://retroachievements.org">RetroAchievements</a>. Emulation by Snolly Pixels's own cores and Metal renderer, written for the app.</p>
       <p>No games are included apart from free homebrew titles whose licences allow sharing. Play games you own.</p>
     </div>
     <div>
