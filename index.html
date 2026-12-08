@@ -219,6 +219,7 @@
   .closing h2 { margin-bottom: 12px; }
   .closing p { color: var(--muted); font-size: 19px; max-width: 620px; margin: 0 auto 28px; }
   .closing .stripe { justify-content: center; margin-bottom: 26px; }
+  .closing, .signup { scroll-margin-top: 80px; }
 
   .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   /* Newsletter signup (Buttondown) */
@@ -271,6 +272,7 @@
     <div class="cta">
       <a class="btn primary" href="https://testflight.apple.com/join/5bYjMQNr">Join the beta on TestFlight</a>
       <a class="btn ghost" href="#features">See what it does</a>
+      <a class="btn ghost" href="#press-start">Press Start</a>
     </div>
     <div class="stage">
       <div class="mac"><img src="images/screens/mac.jpg" alt="The Snolly Pixels library on the Mac: a sidebar with All Games, Profile, Recently Played, Achievements, Favorites and the consoles, shelves of games with box art by console, and the row of four coloured buttons in the toolbar" loading="eager"></div>
@@ -581,7 +583,7 @@
       <div class="step"><span class="state next">Later</span><p>More consoles (Atari 7800, Lynx, Neo Geo Pocket, WonderSwan and more), and heavier systems such as the PlayStation and N64 on newer devices.</p></div>
     </div>
 
-    <div class="closing reveal">
+    <div class="closing reveal" id="press-start">
       <div class="stripe"><i></i><i></i><i></i><i></i></div>
       <h2>Press Start.</h2>
       <p>Try the beta now on TestFlight. Coming to the App Store for Mac, iPhone, iPad and Apple TV.</p>
@@ -626,6 +628,24 @@
     for (const e of entries) if (e.isIntersecting) { e.target.classList.add("shown"); seen.unobserve(e.target); }
   }, { rootMargin: "0px 0px -60px 0px" });
   document.querySelectorAll(".reveal").forEach(el => seen.observe(el));
+
+  // In-page links: pictures load as the page scrolls and make it taller, so a long jump can
+  // stop short. Aim again once the scroll settles, until the section is in place.
+  document.querySelectorAll('a[href^="#"]').forEach(link => link.addEventListener("click", event => {
+    const target = link.hash.length > 1 && document.querySelector(link.hash);
+    if (!target) return;
+    event.preventDefault();
+    history.pushState(null, "", link.hash);
+    let tries = 0;
+    const aim = () => {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+      setTimeout(() => {
+        const offset = Math.abs(target.getBoundingClientRect().top - parseFloat(getComputedStyle(target).scrollMarginTop || 0));
+        if (offset > 8 && ++tries < 4) aim();
+      }, 900);
+    };
+    aim();
+  }));
 </script>
 </body>
 </html>
