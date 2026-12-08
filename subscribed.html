@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Newsletter — Snolly Pixels</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="images/app-icon.png">
+<style>
+  :root { --bg: #15161c; --panel: #1e2029; --line: #333747; --text: #eef0f6; --muted: #a3a8b8;
+          --green: #13955a; --blue: #2a68d4; --yellow: #f7c531; --red: #e5343a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--bg); color: var(--text); font: 17px/1.65 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  nav { border-bottom: 1px solid var(--line); }
+  nav .wrap, main { max-width: 680px; margin: 0 auto; padding: 0 24px; }
+  nav .wrap { display: flex; align-items: center; gap: 10px; height: 60px; }
+  nav a { display: flex; align-items: center; gap: 10px; font-weight: 700; text-decoration: none; }
+  nav img { width: 30px; height: 30px; border-radius: 7px; }
+  main { flex: 1; display: flex; flex-direction: column; justify-content: center; text-align: center; padding-bottom: 80px; }
+  .stripe { display: flex; gap: 6px; justify-content: center; margin-bottom: 24px; }
+  .stripe i { display: block; width: 22px; height: 5px; border-radius: 3px; }
+  .stripe i:nth-child(1) { background: var(--green); } .stripe i:nth-child(2) { background: var(--blue); }
+  .stripe i:nth-child(3) { background: var(--yellow); } .stripe i:nth-child(4) { background: var(--red); }
+  h1 { font-size: 40px; line-height: 1.15; margin: 0 0 12px; letter-spacing: -.02em; }
+  p { color: var(--muted); margin: 0 auto 28px; max-width: 520px; }
+  .btn { display: inline-block; padding: 13px 24px; border-radius: 999px; font-weight: 700; text-decoration: none; background: var(--blue); color: #fff; }
+  .confirmed { display: none; }
+  body.is-confirmed .confirmed { display: block; }
+  body.is-confirmed .waiting { display: none; }
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a href="index.html"><img src="images/app-icon.png" alt="">Snolly Pixels</a></div></nav>
+<main>
+  <div class="stripe"><i></i><i></i><i></i><i></i></div>
+  <div class="waiting">
+    <h1>Almost there: check your inbox.</h1>
+    <p>We've sent you an email to confirm your address. Tap the link in it and you're on the list. Nothing there? Look in your spam or promotions folder.</p>
+  </div>
+  <div class="confirmed">
+    <h1>You're on the list.</h1>
+    <p>We'll email you on launch day with the launch price. Until then, the beta is open to anyone on TestFlight.</p>
+  </div>
+  <div><a class="btn" href="https://testflight.apple.com/join/5bYjMQNr">Join the beta on TestFlight</a></div>
+</main>
+<script>
+  // Buttondown sends people here twice: after subscribing, and (with ?confirmed) after confirming.
+  if (new URLSearchParams(location.search).has("confirmed")) document.body.classList.add("is-confirmed");
+</script>
+</body>
+</html>

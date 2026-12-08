@@ -220,6 +220,17 @@
   .closing p { color: var(--muted); font-size: 19px; max-width: 620px; margin: 0 auto 28px; }
   .closing .stripe { justify-content: center; margin-bottom: 26px; }
 
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  /* Newsletter signup (Buttondown) */
+  .signup { max-width: 520px; margin: 44px auto 0; padding-top: 34px; border-top: 1px solid var(--line); }
+  .signup h3 { margin: 0 0 6px; font-size: 22px; }
+  .signup p { font-size: 16px; margin: 0 auto 18px; }
+  .signup form { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+  .signup input[type=email] { flex: 1 1 240px; min-width: 0; padding: 13px 18px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--text); font: inherit; font-size: 16px; }
+  .signup input[type=email]:focus { outline: 2px solid var(--blue); outline-offset: 1px; }
+  .signup button { border: 0; cursor: pointer; font: inherit; font-weight: 700; }
+  .signup .small { font-size: 13px; margin: 14px auto 0; }
+
   footer { margin-top: 90px; border-top: 1px solid var(--line); padding: 40px 0 60px; color: var(--muted); font-size: 15px; }
   footer .wrap { display: flex; flex-wrap: wrap; gap: 20px 40px; justify-content: space-between; }
   footer p { margin: 0 0 6px; max-width: 640px; }
@@ -578,6 +589,16 @@
         <a class="btn primary" href="https://testflight.apple.com/join/5bYjMQNr">Join the beta on TestFlight</a>
         <a class="btn ghost" href="privacy.html">Privacy policy</a>
       </div>
+      <div class="signup" id="newsletter">
+        <h3>Get the launch news</h3>
+        <p>An email on launch day with the launch price, and a few updates a year. No tracking, and you can unsubscribe anytime.</p>
+        <form action="https://buttondown.com/api/emails/embed-subscribe/snolly" method="post">
+          <label for="bd-email" class="visually-hidden">Your email address</label>
+          <input type="email" name="email" id="bd-email" placeholder="you@example.com" autocomplete="email" required>
+          <button class="btn primary" type="submit">Subscribe</button>
+        </form>
+        <p class="small">Sent with <a href="https://buttondown.com">Buttondown</a>. You'll get an email to confirm first. See the <a href="privacy.html#newsletter">privacy policy</a>.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -592,6 +613,8 @@
     <div>
       <p><a href="https://testflight.apple.com/join/5bYjMQNr">Join the beta</a></p>
       <p><a href="privacy.html">Privacy</a></p>
+      <p><a href="#newsletter">Newsletter</a></p>
+      <p><a href="press.html">Press kit</a></p>
       <p>Contact: <a href="mailto:info@snolly.fun">info@snolly.fun</a></p>
     </div>
   </div>
