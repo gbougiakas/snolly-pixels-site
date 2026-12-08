@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What's new — Snolly Pixels</title>
+<meta name="description" content="What's new and what's fixed in each version and build of Snolly Pixels, the retro game library and player for Mac, iPhone, iPad and Apple TV.">
+<link rel="icon" href="images/app-icon.png">
+<!-- Written by Tools/changelog-to-html.py from CHANGELOG.md: edit that file, not this one. -->
+<style>
+  :root { --bg: #15161c; --panel: #1e2029; --line: #333747; --text: #eef0f6; --muted: #a3a8b8;
+          --green: #13955a; --blue: #2a68d4; --yellow: #f7c531; --red: #e5343a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.65 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 0 24px; }
+  nav { border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; align-items: center; gap: 10px; height: 60px; }
+  nav a { display: flex; align-items: center; gap: 10px; font-weight: 700; text-decoration: none; }
+  nav img { width: 30px; height: 30px; border-radius: 7px; }
+  .stripe { display: flex; gap: 6px; margin: 56px 0 18px; }
+  .stripe i { display: block; width: 22px; height: 5px; border-radius: 3px; }
+  .stripe i:nth-child(1) { background: var(--green); } .stripe i:nth-child(2) { background: var(--blue); }
+  .stripe i:nth-child(3) { background: var(--yellow); } .stripe i:nth-child(4) { background: var(--red); }
+  h1 { font-size: 44px; line-height: 1.1; margin: 0 0 8px; letter-spacing: -.02em; }
+  .lead { color: var(--muted); margin: 0 0 32px; }
+  .release { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 24px 28px; margin: 0 0 20px; }
+  .release.next { border-style: dashed; background: transparent; }
+  .release h2 { font-size: 24px; margin: 0; }
+  .release .date { color: var(--muted); font-size: 15px; margin: 2px 0 0; }
+  .release h3 { font-size: 17px; margin: 20px 0 6px; display: flex; align-items: center; gap: 10px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  .dot.g { background: var(--green); } .dot.b { background: var(--blue); } .dot.y { background: var(--yellow); } .dot.r { background: var(--red); }
+  .release ul { margin: 0; padding-left: 20px; }
+  .release li { color: var(--muted); margin: 6px 0; }
+  .release p { color: var(--muted); margin: 14px 0 0; }
+  code { font: 15px ui-monospace, SFMono-Regular, Menlo, monospace; }
+  footer { border-top: 1px solid var(--line); margin-top: 56px; padding: 28px 0 48px; color: var(--muted); font-size: 15px; }
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a href="index.html"><img src="images/app-icon.png" alt="">Snolly Pixels</a></div></nav>
+<main class="wrap">
+  <div class="stripe"><i></i><i></i><i></i><i></i></div>
+  <h1>What's new</h1>
+  <p class="lead">Every version and build, newest first. The beta is open to anyone on <a href="https://testflight.apple.com/join/5bYjMQNr">TestFlight</a>.</p>
+    <section class="release next">
+      <h2>Coming next</h2>
+      <p class="date">In the next build, not yet on TestFlight</p>
+      <h3><span class="dot r"></span>What's fixed</h3>
+      <ul>
+        <li>Changes that never reached iCloud are sent again: a game whose details, box art or favourite changed on one device but didn't arrive on the others is now sent at the next launch.</li>
+        <li>Changes that iCloud turned away only because others in the same batch failed are retried straight away instead of being dropped.</li>
+        <li>Your ScreenScraper sign-in now reaches your other devices even when iCloud Keychain hasn't synced it yet: an encrypted copy is kept in your own iCloud.</li>
+      </ul>
+    </section>
+    <section class="release">
+      <h2>1.0 (build 11)</h2>
+      <p class="date">8 December 2026</p>
+      <h3><span class="dot g"></span>What's new</h3>
+      <ul>
+        <li>A new sidebar order: Profile, Recently Played, Achievements and Favorites, in the four colours of the toolbar. The Apple TV's tabs follow the same order.</li>
+        <li>Settings › Scraping (was Accounts) shows how much of your ScreenScraper and TheGamesDB allowance is left, and lets you pick where each kind of picture and detail comes from.</li>
+        <li>Scrape Missing keeps the pictures a game already has; Scrape Everything fetches them all again, after asking.</li>
+      </ul>
+      <h3><span class="dot b"></span>What's changed</h3>
+      <ul>
+        <li>ScreenScraper is used only with your own ScreenScraper account and allowance.</li>
+      </ul>
+    </section>
+    <section class="release">
+      <h2>1.0 (build 10)</h2>
+      <p class="date">8 December 2026</p>
+      <h3><span class="dot g"></span>What's new</h3>
+      <ul>
+        <li>Box art and details for free, with no account: pictures from Libretro Thumbnails, and genre, release date, developer, publisher and number of players from the libretro database. New games get them by themselves. Also for the Famicom Disk System, SG-1000 and SuperGrafx.</li>
+        <li>Your player profile: games and hours played, plays, consoles, achievements and save states from every device, and ten titles to unlock.</li>
+        <li>Keep Games for Apple TV: the Mac, iPhone and iPad ask once whether you have an Apple TV. Without one, no extra copies of your games are kept in iCloud. The question closes on every device as soon as one answers, and the Apple TV explains the extra iCloud storage once.</li>
+        <li>The sync bar says what it's sending or receiving: games, save states, saves, play history.</li>
+      </ul>
+      <h3><span class="dot b"></span>What's changed</h3>
+      <ul>
+        <li>ScreenScraper is off until you turn it on, and then runs only when you choose Scrape.</li>
+        <li>The 20 free games are the first 20 of your own games you start, on any device. They stay free, even if you remove them and add them again.</li>
+      </ul>
+    </section>
+    <section class="release">
+      <h2>1.0 (build 9)</h2>
+      <p class="date">8 December 2026</p>
+      <h3><span class="dot g"></span>What's new</h3>
+      <ul>
+        <li>Your iPhone as an Apple TV controller: turn on iPhones as Controllers on the Apple TV, then choose + › Use as Apple TV Controller on the iPhone. Pair once with a 4-digit code; each iPhone plays as the next player.</li>
+        <li>On-screen controls, and the iPhone controller, show the buttons the console's own controller had: FIRE on the Atari, 1 and 2 on the Master System, A B C and X Y Z with Mode on the Genesis, 1 to 6 on arcade games, and so on.</li>
+        <li>The library groups games by manufacturer; Group By switches between None, Console and Manufacturer.</li>
+        <li>Settings › Filters: a screen filter for each console, and Reset to Defaults.</li>
+        <li>iCloud sync looks up game files 400 at a time: a first sync with a large library takes seconds or minutes instead of most of an hour.</li>
+      </ul>
+      <h3><span class="dot r"></span>What's fixed</h3>
+      <ul>
+        <li>iPhone: going back to the sidebar no longer jumps back to the game grid, and the chosen console stays selected.</li>
+        <li>Quick taps on a USB or Bluetooth pad count even when they fall between two frames.</li>
+      </ul>
+    </section>
+    <section class="release">
+      <h2>1.0 (build 7)</h2>
+      <p class="date">7 December 2026</p>
+      <h3><span class="dot g"></span>What's new</h3>
+      <ul>
+        <li>Mac: a Spotlight-style search. The Search button or ⌘F opens it in the middle of the window, ready to type. ↑ and ↓ move, Return plays, ⌘I shows the game's details, and Show All in Library (⇧Return) filters the library to every match.</li>
+        <li>A console icon for the Sega 32X.</li>
+        <li>Screen filters: Automatic now shows sharp pixels for home consoles and arcade games, and each handheld's own LCD. CRT Television is still in Settings › Filters.</li>
+      </ul>
+      <h3><span class="dot r"></span>What's fixed</h3>
+      <ul>
+        <li>Handheld LCD filters no longer leave fading trails behind moving sprites.</li>
+        <li>Game Boy: the Green palette is darker, like the real screen.</li>
+        <li>iCloud sync no longer sends a game file again when the same file is already in iCloud.</li>
+        <li>iPhone: the box-art bar fits on one line.</li>
+      </ul>
+    </section>
+    <section class="release">
+      <h2>1.0 (build 6)</h2>
+      <p class="date">7 December 2026</p>
+      <h3><span class="dot g"></span>What's new</h3>
+      <ul>
+        <li>Two-player games: the first controller is player 1 and the second is player 2. Controllers show their number on their lights, and Settings › Controllers labels each one.</li>
+        <li>Mac: USB and Bluetooth pads that macOS doesn't support as game controllers now work in games, with a Swap A and B switch for each kind of pad.</li>
+        <li>A progress bar in the library while it works by itself: iCloud sync, games from the Apple TV being copied, the Games folder scan, and box art for new games.</li>
+        <li>Playing on two devices is safe: starting a game that's running on another device asks first. Play Here carries on from the last save that device sent.</li>
+        <li>Save states remember which emulator version made them; one from a different version is shown but not loaded, so it can't crash the game.</li>
+      </ul>
+      <h3><span class="dot r"></span>What's fixed</h3>
+      <ul>
+        <li>Apple TV: the remote works on prompts and error screens while a controller is connected.</li>
+      </ul>
+    </section>
+    <section class="release">
+      <h2>1.0 (build 5)</h2>
+      <p class="date">7 December 2026</p>
+      <h3><span class="dot r"></span>What's fixed</h3>
+      <ul>
+        <li>The unlock screen says when the purchase isn't available, and only says the App Store can't be reached when it really can't.</li>
+      </ul>
+    </section>
+    <section class="release">
+      <h2>1.0 (build 4)</h2>
+      <p class="date">7 December 2026</p>
+      <p>The first TestFlight build.</p>
+      <h3><span class="dot g"></span>What's new</h3>
+      <ul>
+        <li>Snolly Pixels for Mac, iPhone, iPad and Apple TV: one library in iCloud Drive, saves and save states that follow you, and 13 classic systems on emulators written from scratch.</li>
+        <li>Free for the first 20 games, with every feature. One purchase, Unlock Full Library, plays every game on all your devices.</li>
+        <li>Box art from Libretro Thumbnails, with no account needed.</li>
+        <li>Settings › Filters, with a preview of every screen filter and curved glass.</li>
+        <li>RetroAchievements, with your sign-in reaching the Apple TV through iCloud.</li>
+      </ul>
+      <h3><span class="dot r"></span>What's fixed</h3>
+      <ul>
+        <li>Sound no longer chops when the display misses a frame.</li>
+        <li>Controllers that swap A and B (Switch-style pads) are read correctly in the menus.</li>
+      </ul>
+    </section>
+</main>
+<footer><div class="wrap"><a href="index.html">Snolly Pixels</a>. © 2026 George Bougiakas. All rights reserved. Contact: <a href="mailto:info@snolly.fun">info@snolly.fun</a></div></footer>
+</body>
+</html>
