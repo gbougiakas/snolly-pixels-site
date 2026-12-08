@@ -161,6 +161,9 @@
   .device .bar { height: 5px; width: 46px; border-radius: 3px; margin-bottom: 16px; }
   .device p { margin: 0; color: var(--muted); font-size: 16px; }
   .gallery { display: grid; gap: 28px; margin: 40px auto 0; max-width: 880px; grid-template-columns: 1.55fr 0.8fr; align-items: end; }
+  .film { margin: 0 0 48px; }
+  .film video { width: 100%; aspect-ratio: 16 / 9; display: block; background: var(--bg); border-radius: 14px; border: 1px solid var(--line); box-shadow: 0 40px 100px rgba(0,0,0,.55); }
+  .film figcaption { color: var(--muted); font-size: 14px; text-align: center; margin-top: 14px; }
   .gallery figure, .tv-row figure { margin: 0; }
   .gallery img, .tv-row img { width: 100%; display: block; border-radius: 12px; border: 1px solid var(--line); box-shadow: 0 24px 60px rgba(0,0,0,.45); }
   .gallery figcaption, .tv-row figcaption { color: var(--muted); font-size: 14px; margin-top: 10px; text-align: center; }
@@ -363,6 +366,12 @@
     <div class="eyebrow" style="color:var(--red)"><span class="stripe"><i></i><i></i><i></i><i></i></span>Every device</div>
     <h2>One Games folder. Four kinds of screen.</h2>
     <p class="intro">Your games live in a single folder in iCloud Drive, with a sub-folder per console. Each device reads it in the way that suits it best.</p>
+    <figure class="film reveal">
+      <video controls playsinline preload="none" poster="images/sync-poster.jpg" aria-describedby="film-caption">
+        <source src="video/sync.mp4" type="video/mp4">
+      </video>
+      <figcaption id="film-caption">Add a game on the Mac and it turns up on the iPad, the iPhone and the Apple TV. 27 seconds, with music.</figcaption>
+    </figure>
     <div class="devices">
       <div class="device"><div class="bar" style="background:var(--green)"></div><h3>Mac</h3><p>The full library manager: scraping, editing and bulk actions. Games play in the built-in player, in a window or full screen.</p></div>
       <div class="device"><div class="bar" style="background:var(--blue)"></div><h3>iPhone</h3><p>Your library in your pocket, with touch controls and Files app access. A game downloads from iCloud when you start it. It's also a controller for the Apple TV.</p></div>
