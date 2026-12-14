@@ -44,9 +44,70 @@
   <div class="stripe"><i></i><i></i><i></i><i></i></div>
   <h1>What's new</h1>
   <p class="lead">Every version and build, newest first. The beta is open to anyone on <a href="https://testflight.apple.com/join/5bYjMQNr">TestFlight</a>.</p>
-    <section class="release next">
-      <h2>Coming next</h2>
-      <p class="date">In the next build, not yet on TestFlight</p>
+    <section class="release">
+      <h2>1.0 (build 15)</h2>
+      <p class="date">14 December 2026</p>
+      <h3><span class="dot g"></span>What's new</h3>
+      <ul>
+        <li>Nintendo DS games play, with no system files needed. The top screen is shown large and the touch screen smaller, under it on iPhone and iPad and beside it on the Mac and Apple TV (other layouts in the game's options). Until the touch screen can be touched directly, hold L and steer a cursor with the D-pad, then press A to tap.</li>
+        <li>Early versions of the PlayStation, Nintendo 64, Mega-CD, Neo Geo, Neo Geo CD and Capcom CPS1 arcade emulators, for testing. PlayStation, Mega-CD, Neo Geo and Neo Geo CD need their system files in the System folder.</li>
+        <li>PlayStation discs play as .cue, .chd, .pbp or .iso. On the Apple TV, use the single-file ones (.chd, .pbp, .iso).</li>
+        <li>Mega-CD and PC Engine CD games in .chd files play (the format most disc collections use), as well as .cue.</li>
+        <li>Nintendo 64: every game runs 10–25% faster, and the heaviest 3D games we tried play at full speed on the Mac.</li>
+        <li>Neo Geo: most games play. The later ones with encrypted chips say they can't be played yet.</li>
+        <li>Neo Geo CD games can be tried (.cue or .chd, with the console's system ROMs in System/neocd). Not yet tested with a real game.</li>
+        <li>ColecoVision games play (put the console's BIOS, colecovision.rom, in the System folder). Super Game Module and large homebrew cartridges work too.</li>
+        <li>Atari 5200 games play (put the console's BIOS, 5200.rom, in the System folder). The D-pad works the 5200's analog stick.</li>
+        <li>Every newly supported console has its own icon in the sidebar, drawn in the same style as the others.</li>
+        <li>New games get box art and details by themselves on the newer consoles too. Signed in to ScreenScraper, new games are also looked up there by themselves, and so are games the free sources couldn't find; before, that needed Scrape Missing.</li>
+        <li>Neo Geo and arcade games show their real titles instead of their short set names, and are found on ScreenScraper by their set name; the Neo Geo BIOS (neogeo.zip) is no longer listed as a game.</li>
+      </ul>
+      <h3><span class="dot r"></span>What's fixed</h3>
+      <ul>
+        <li>Nintendo DS: 3D characters drawn over 2D backgrounds are no longer pale and see-through.</li>
+        <li>Nintendo 64: buttons work in games that read the controller only once. N64 save states from earlier builds can't be loaded.</li>
+        <li>PlayStation: games that stopped on a black screen before their title now start.</li>
+        <li>Mega-CD and PC Engine CD: games that stopped while loading from the disc now start.</li>
+        <li>Atari Lynx games from real cartridges now start (before, only homebrew did).</li>
+        <li>Sideways arcade games are shown upright, and the stick moves the way you expect.</li>
+        <li>When a .zip or .7z holds several versions of a game, the one named like the file is played, not a debug or beta version that happens to come first.</li>
+      </ul>
+    </section>
+    <section class="release">
+      <h2>1.0 (build 13)</h2>
+      <p class="date">13 December 2026</p>
+      <h3><span class="dot g"></span>What's new</h3>
+      <ul>
+        <li>Seven more consoles play in the app: Sega 32X, Atari 7800, Atari Lynx, Neo Geo Pocket and Pocket Color, WonderSwan and WonderSwan Color, Virtual Boy, and MSX and MSX2. None needs system files. Each gets its own folder in Games. Lynx and WonderSwan games made to be held sideways or upright are shown turned, with the D-pad turned to match.</li>
+      </ul>
+      <h3><span class="dot b"></span>What's changed</h3>
+      <ul>
+        <li>The Mac, iPhone and iPad apps open on Recently Played once you've played a game (until then, on All Games).</li>
+        <li>Each free game's details now explain how to play it: the goal and the controls.</li>
+      </ul>
+      <h3><span class="dot r"></span>What's fixed</h3>
+      <ul>
+        <li>The notes in the Games and System folders in iCloud Drive have the app's current name and no longer name any games.</li>
+        <li>On a new Apple TV, the menu works while your library arrives from iCloud, and the app no longer needs a restart afterwards.</li>
+        <li>The Apple TV shows a spinner while it receives from iCloud, instead of a progress bar that never filled.</li>
+        <li>Continue Playing and Recently Played on the Apple TV update as saves and play history arrive, and a save that arrived while the app was still starting up is no longer lost.</li>
+        <li>Edit Details on iPhone and iPad fits the screen, with the cover on top and a label beside every field.</li>
+        <li>Sound comes back after a phone call, Siri or switching to AirPods, instead of staying silent until the game is reopened.</li>
+        <li>Closing a game while it's still loading stops it properly, and a game opened right after another no longer closes itself.</li>
+        <li>On iPhone, iPad and Apple TV, going to the Home screen saves where you are, so Continue Playing is right even if the system closes the app.</li>
+        <li>In-game saves are written without making the game stutter, a save that's still in iCloud is never replaced by an empty one, and a save that couldn't be written is tried again.</li>
+        <li>Rewind stays within its memory budget, so long sessions no longer risk the app closing.</li>
+        <li>Large libraries scroll and sync faster, and covers no longer all reload when one game's art arrives.</li>
+        <li>A damaged library file or a half-finished scan no longer removes games from iCloud.</li>
+      </ul>
+    </section>
+    <section class="release">
+      <h2>1.0 (build 12)</h2>
+      <p class="date">8 December 2026</p>
+      <h3><span class="dot b"></span>What's changed</h3>
+      <ul>
+        <li>Star ratings are coloured by score: red for the lowest rated games, then yellow, blue, and green for the best.</li>
+      </ul>
       <h3><span class="dot r"></span>What's fixed</h3>
       <ul>
         <li>Changes that never reached iCloud are sent again: a game whose details, box art or favourite changed on one device but didn't arrive on the others is now sent at the next launch.</li>

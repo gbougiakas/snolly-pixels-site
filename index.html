@@ -283,7 +283,7 @@
     </div>
     <p class="caption">The library on the Mac and iPhone. The games in these pictures are made up for the screenshots; with your own games, box art and details come from Libretro Thumbnails and the libretro database, and from ScreenScraper if you sign in with your own account.</p>
     <div class="numbers">
-      <div class="number" style="--c:var(--green)"><b>13</b><span>consoles on our own emulators</span></div>
+      <div class="number" style="--c:var(--green)"><b>33</b><span>consoles on our own emulators</span></div>
       <div class="number" style="--c:var(--blue)"><b>4</b><span>kinds of Apple device</span></div>
       <div class="number" style="--c:var(--yellow)"><b>3</b><span>App Stores: Mac, iPhone and iPad, Apple TV</span></div>
       <div class="number" style="--c:var(--red)"><b>0</b><span>ads, trackers or analytics</span></div>
@@ -327,7 +327,7 @@
       <p class="intro" style="margin-bottom:24px">With <b>Group By</b>, All Games and Favorites become shelves, by console or by maker (the way it starts), each with a header that stays at the top as you scroll. The sidebar and the shelves follow the same order.</p>
       <ul class="points">
         <li style="--c:var(--green)"><b>Name:</b> A to Z, the way you'd look for it.</li>
-        <li style="--c:var(--blue)"><b>Year:</b> from the Atari 2600 in 1977 to the Game Boy Advance in 2001.</li>
+        <li style="--c:var(--blue)"><b>Year:</b> from the Atari 2600 in 1977 to the DS in 2004.</li>
         <li style="--c:var(--yellow)"><b>Manufacturer:</b> each maker's consoles together, under its own label.</li>
         <li style="--c:var(--red)"><b>Rounded cards</b> in the sidebar, with a green bar on what you're looking at.</li>
       </ul>
@@ -349,10 +349,12 @@
       <div class="card"><h3><span class="dot g">⟳</span>The same library everywhere</h3><p>Scrape once on the Mac and every device gets the covers. Favourites and edits sync both ways through CloudKit in your private iCloud database, and a small bar says what's being sent or received. No server and no account other than your Apple Account.</p></div>
       <div class="card"><h3><span class="dot b">⌕</span>Search everywhere</h3><p>Find a game by name on every device: from the green Y button on the Mac, iPhone and iPad, and from its own tab, right after Home, on the Apple TV.</p></div>
       <div class="card"><h3><span class="dot y">🎮</span>Controllers first</h3><p>Use any controller the system supports, or a plain USB/Bluetooth HID pad on the Mac. Browse the library with the d-pad and switch consoles with L and R. iPhone and iPad show touch controls until a controller connects.</p></div>
-      <div class="card"><h3><span class="dot r">✚</span>Each console's own buttons</h3><p>The touch controls show the buttons the console's controller had, with their names: B and A on the NES, 1 and 2 on the Master System, II and I on the PC Engine, A B C and X Y Z with Mode on the Mega Drive, and FIRE, Select and Reset on the Atari 2600. In plain rows of our own, never a copy of anyone's controller.</p></div>
+      <div class="card"><h3><span class="dot r">✚</span>Each console's own buttons</h3><p>The touch controls show the buttons the console's controller had, with their names: B and A on the NES, 1 and 2 on the Master System, II and I on the PC Engine, A B C and X Y Z with Mode on the Mega Drive, FIRE, Select and Reset on the Atari 2600, and the keypad's numbers with * and # on the ColecoVision. In plain rows of our own, never a copy of anyone's controller.</p></div>
       <div class="card"><h3><span class="dot g">📱</span>Your iPhone as a TV controller</h3><p>No controller to hand? Turn on iPhones as Controllers on the Apple TV, and choose Use as Apple TV Controller on your iPhone. Enter the 4-digit code once, and the phone plays as the next player, with the buttons of the console that's playing and a Menu button for the game menu.</p></div>
       <div class="card"><h3><span class="dot b">★</span>Your player profile</h3><p>Games played, hours played, plays, consoles, achievements and save states, from every device. Climb ten titles, from Fresh Cartridge to Keeper of the Pixels, and see exactly what's left to unlock the next one.</p></div>
       <div class="card"><h3><span class="dot r">◐</span>Our own Metal renderer</h3><p>Each frame goes from the emulator to the screen through our own Metal renderer and shaders, picked for you: a CRT that glows brighter on HDR displays for the home consoles, and each handheld's original LCD, with its pixel grid and colours. Nothing to choose, though you can pick another filter for any console in Settings.</p></div>
+      <div class="card"><h3><span class="dot y">◎</span>Disc games too</h3><p>PlayStation, Mega-CD, PC Engine CD and Neo Geo CD games play from the disc images you made: .cue, .chd, .pbp or .iso. A .zip or .7z with several versions of a game plays the one named like the file.</p></div>
+      <div class="card"><h3><span class="dot b">▭</span>Two screens, sized right</h3><p>On the DS, the top screen is shown large and the touch screen smaller: under it on iPhone and iPad, beside it on the Mac and Apple TV, with other layouts in the game's options.</p></div>
       <div class="card"><h3><span class="dot g">⏪</span>Play the way you like</h3><p>Four save-state slots with screenshots, auto-resume where you left off, rewind, fast-forward and per-game options. Frame pacing is tied to your display's refresh rate for smooth motion.</p></div>
       <div class="card"><h3><span class="dot b">⚙</span>Native everywhere</h3><p>Swift, SwiftUI and Metal on every device, with no JIT and no web views, so the same app follows the rules of the Mac, iPhone, iPad and Apple TV App Stores.</p></div>
       <div class="card"><h3><span class="dot y">🏆</span>RetroAchievements</h3><p>Earn <a href="https://retroachievements.org">RetroAchievements</a> in the built-in player on every device, with unlock banners, progress, leaderboards and hardcore mode. Sign in once and your other devices sign in through iCloud Keychain.</p></div>
@@ -460,19 +462,29 @@
 <section id="consoles">
   <div class="wrap">
     <div class="eyebrow" style="color:var(--green)"><span class="stripe"><i></i><i></i><i></i><i></i></span>Built-in consoles</div>
-    <h2>Thirteen classic systems, built in</h2>
-    <p class="intro">Each console runs on Snolly Pixels's own emulator for it. The same core builds ship on every device, so a save state made on one plays on all the others.</p>
+    <h2>33 classic systems, built in</h2>
+    <p class="intro">Each console runs on Snolly Pixels's own emulator for it. The same core builds ship on every device, so a save state made on one plays on all the others. "Your BIOS" means the console needs its own system file in the System folder; "early" means the emulator is new and still being tested with real games.</p>
     <div class="consoles">
       <div class="mk">
         <div class="maker"><span class="stripe"><i></i><i></i><i></i><i></i></span></div>
         <div class="row">
           <div class="console"><img src="images/consoles/atari2600.png" alt=""><strong>Atari 2600</strong><small>Snolly</small><em>1977</em></div>
+          <div class="console"><img src="images/consoles/atari5200.png" alt=""><strong>Atari 5200</strong><small>Snolly · your BIOS</small><em>1982</em></div>
+          <div class="console"><img src="images/consoles/atari7800.png" alt=""><strong>Atari 7800</strong><small>Snolly</small><em>1986</em></div>
+          <div class="console"><img src="images/consoles/atarilynx.png" alt=""><strong>Atari Lynx</strong><small>Snolly</small><em>1989</em></div>
+        </div>
+      </div>
+      <div class="mk">
+        <div class="maker"><span class="stripe"><i></i><i></i><i></i><i></i></span></div>
+        <div class="row">
+          <div class="console"><img src="images/consoles/colecovision.png" alt=""><strong>ColecoVision</strong><small>Snolly · your BIOS</small><em>1982</em></div>
         </div>
       </div>
       <div class="mk">
         <div class="maker"><span class="stripe"><i></i><i></i><i></i><i></i></span></div>
         <div class="row">
           <div class="console"><img src="images/consoles/pcengine.png" alt=""><strong>PC Engine / TurboGrafx-16</strong><small>Snolly</small><em>1987</em></div>
+          <div class="console"><img src="images/consoles/pcenginecd.png" alt=""><strong>PC Engine CD / TurboGrafx-CD</strong><small>Snolly · your BIOS</small><em>1988</em></div>
           <div class="console"><img src="images/consoles/supergrafx.png" alt=""><strong>SuperGrafx</strong><small>Snolly</small><em>1989</em></div>
         </div>
       </div>
@@ -483,8 +495,11 @@
           <div class="console"><img src="images/consoles/fds.png" alt=""><strong>Famicom Disk System</strong><small>Snolly · your BIOS</small><em>1986</em></div>
           <div class="console"><img src="images/consoles/gb.png" alt=""><strong>Game Boy</strong><small>Snolly</small><em>1989</em></div>
           <div class="console"><img src="images/consoles/snes.png" alt=""><strong>Super NES / Super Famicom</strong><small>Snolly</small><em>1990</em></div>
+          <div class="console"><img src="images/consoles/virtualboy.png" alt=""><strong>Virtual Boy</strong><small>Snolly</small><em>1995</em></div>
+          <div class="console"><img src="images/consoles/n64.png" alt=""><strong>N64</strong><small>Snolly · early</small><em>1996</em></div>
           <div class="console"><img src="images/consoles/gbc.png" alt=""><strong>Game Boy Color</strong><small>Snolly</small><em>1998</em></div>
           <div class="console"><img src="images/consoles/gba.png" alt=""><strong>Game Boy Advance</strong><small>Snolly</small><em>2001</em></div>
+          <div class="console"><img src="images/consoles/nds.png" alt=""><strong>DS</strong><small>Snolly</small><em>2004</em></div>
         </div>
       </div>
       <div class="mk">
@@ -494,6 +509,38 @@
           <div class="console"><img src="images/consoles/mastersystem.png" alt=""><strong>Master System</strong><small>Snolly</small><em>1985</em></div>
           <div class="console"><img src="images/consoles/genesis.png" alt=""><strong>Mega Drive / Genesis</strong><small>Snolly</small><em>1988</em></div>
           <div class="console"><img src="images/consoles/gamegear.png" alt=""><strong>Game Gear</strong><small>Snolly</small><em>1990</em></div>
+          <div class="console"><img src="images/consoles/segacd.png" alt=""><strong>Mega-CD / Sega CD</strong><small>Snolly · your BIOS · early</small><em>1991</em></div>
+          <div class="console"><img src="images/consoles/sega32x.png" alt=""><strong>32X</strong><small>Snolly</small><em>1994</em></div>
+        </div>
+      </div>
+      <div class="mk">
+        <div class="maker"><span class="stripe"><i></i><i></i><i></i><i></i></span></div>
+        <div class="row">
+          <div class="console"><img src="images/consoles/psx.png" alt=""><strong>PlayStation</strong><small>Snolly · your BIOS · early</small><em>1994</em></div>
+        </div>
+      </div>
+      <div class="mk">
+        <div class="maker"><span class="stripe"><i></i><i></i><i></i><i></i></span></div>
+        <div class="row">
+          <div class="console"><img src="images/consoles/arcade.png" alt=""><strong>Arcade: Capcom CPS1</strong><small>Snolly · early</small><em>1988</em></div>
+          <div class="console"><img src="images/consoles/neogeo.png" alt=""><strong>Neo Geo</strong><small>Snolly · your BIOS · early</small><em>1990</em></div>
+          <div class="console"><img src="images/consoles/neogeocd.png" alt=""><strong>Neo Geo CD</strong><small>Snolly · your BIOS · early</small><em>1994</em></div>
+          <div class="console"><img src="images/consoles/ngp.png" alt=""><strong>Neo Geo Pocket</strong><small>Snolly</small><em>1998</em></div>
+          <div class="console"><img src="images/consoles/ngpc.png" alt=""><strong>Neo Geo Pocket Color</strong><small>Snolly</small><em>1999</em></div>
+        </div>
+      </div>
+      <div class="mk">
+        <div class="maker"><span class="stripe"><i></i><i></i><i></i><i></i></span></div>
+        <div class="row">
+          <div class="console"><img src="images/consoles/wonderswan.png" alt=""><strong>WonderSwan</strong><small>Snolly</small><em>1999</em></div>
+          <div class="console"><img src="images/consoles/wonderswancolor.png" alt=""><strong>WonderSwan Color</strong><small>Snolly</small><em>2000</em></div>
+        </div>
+      </div>
+      <div class="mk">
+        <div class="maker"><span class="stripe"><i></i><i></i><i></i><i></i></span></div>
+        <div class="row">
+          <div class="console"><img src="images/consoles/msx.png" alt=""><strong>MSX</strong><small>Snolly</small><em>1983</em></div>
+          <div class="console"><img src="images/consoles/msx2.png" alt=""><strong>MSX2</strong><small>Snolly</small><em>1985</em></div>
         </div>
       </div>
     </div>
@@ -503,8 +550,8 @@
 <section id="cores">
   <div class="wrap">
     <div class="eyebrow" style="color:var(--yellow)"><span class="stripe"><i></i><i></i><i></i><i></i></span>Our own cores</div>
-    <h2>Eight emulators, written from scratch</h2>
-    <p class="intro">Every core is our own, written in plain C from public hardware documents, with no code from any other emulator. Each one is checked against community test suites and real games, and runs a frame in well under a millisecond on Apple silicon.</p>
+    <h2>23 emulators, written from scratch</h2>
+    <p class="intro">Every core is our own, written in plain C from public hardware documents, with no code from any other emulator. Each one is checked against community test suites and real games. The 8- and 16-bit ones run a frame in well under a millisecond on Apple silicon, and even the 3D consoles need no JIT.</p>
     <div class="cores">
       <article class="core" style="--c:var(--green)">
         <header><img src="images/consoles/snes.png" alt=""><div><h3>Snolly SNES</h3><small>Super NES / Super Famicom</small></div></header>
@@ -550,7 +597,7 @@
         <header><img src="images/consoles/mastersystem.png" alt=""><div><h3>Snolly SMS</h3><small>Master System, Game Gear and SG-1000</small></div></header>
         <ul>
           <li><b>Z80 exerciser tests ZEXDOC and ZEXALL: zero errors.</b></li>
-          <li><b>The FM Sound Unit</b>, for the Japanese FM music in games such as Phantasy Star.</li>
+          <li><b>The FM Sound Unit</b>, for the Japanese FM music some games have.</li>
           <li><b>No BIOS needed.</b> Every game in our library starts with a correct picture.</li>
         </ul>
       </article>
@@ -565,13 +612,77 @@
       <article class="core" style="--c:var(--red)">
         <header><img src="images/consoles/atari2600.png" alt=""><div><h3>Snolly 2600</h3><small>Atari 2600</small></div></header>
         <ul>
-          <li><b>Pitfall II's DPC chip</b>, with its three-voice music.</li>
+          <li><b>The DPC chip</b> some cartridges carry, with its three-voice music.</li>
           <li><b>The Supercharger</b>, worked out from the game images themselves, as no documentation could be found.</li>
           <li><b>Paddles switch on automatically</b> for paddle games, with NTSC, PAL and SECAM colours.</li>
         </ul>
       </article>
+      <article class="core" style="--c:var(--green)">
+        <header><img src="images/consoles/nds.png" alt=""><div><h3>Snolly NDS</h3><small>DS</small></div></header>
+        <ul>
+          <li><b>Its own BIOS and firmware</b>, so no system files are needed.</li>
+          <li><b>Both screens and the 3D engine</b>, with the top screen large and the touch screen beside or under it.</li>
+          <li><b>Touch through a cursor</b> for now: hold L, steer with the D-pad, tap with A.</li>
+        </ul>
+      </article>
+      <article class="core" style="--c:var(--blue)">
+        <header><img src="images/consoles/n64.png" alt=""><div><h3>Snolly N64</h3><small>N64 · early</small></div></header>
+        <ul>
+          <li><b>Interpreted, not JIT:</b> a busy 3D frame takes about 5 ms on a Mac, a third of the time it has.</li>
+          <li><b>Its own graphics and sound processors</b>, worked out from the hardware documents, with most hardware tests passing.</li>
+          <li><b>The Controller Pak and Rumble Pak</b>, as on the original controller.</li>
+        </ul>
+      </article>
+      <article class="core" style="--c:var(--yellow)">
+        <header><img src="images/consoles/psx.png" alt=""><div><h3>Snolly PSX</h3><small>PlayStation · early</small></div></header>
+        <ul>
+          <li><b>Discs as .cue, .chd, .pbp or .iso</b>, with CD audio and the console's own BIOS.</li>
+          <li><b>The geometry engine and the 3D graphics chip</b>, checked against its own test programs.</li>
+          <li><b>Memory cards and save states</b>, synced with your other saves.</li>
+        </ul>
+      </article>
+      <article class="core" style="--c:var(--red)">
+        <header><img src="images/consoles/neogeo.png" alt=""><div><h3>Snolly Neo Geo</h3><small>Neo Geo, Neo Geo CD · early</small></div></header>
+        <ul>
+          <li><b>YM2610 sound</b>, with its FM, ADPCM and SSG voices.</li>
+          <li><b>Most games play</b>; the later ones with encrypted chips say so instead of failing.</li>
+          <li><b>Neo Geo CD discs</b> as .cue or .chd, with the CD system's own ROMs.</li>
+        </ul>
+      </article>
+      <article class="core" style="--c:var(--green)">
+        <header><img src="images/consoles/sega32x.png" alt=""><div><h3>Snolly 32X and Mega-CD</h3><small>32X · Mega-CD / Sega CD</small></div></header>
+        <ul>
+          <li><b>Two SH-2 processors</b> and the 32X's own boot code, so it needs no BIOS.</li>
+          <li><b>The Mega-CD's second 68000</b>, its scaling and rotation chip, and CD music from .cue and .chd discs.</li>
+          <li><b>Built on Snolly MD</b>, so the Mega Drive under them is the same tested core.</li>
+        </ul>
+      </article>
+      <article class="core" style="--c:var(--blue)">
+        <header><img src="images/consoles/atarilynx.png" alt=""><div><h3>Snolly handhelds</h3><small>Lynx, Neo Geo Pocket, WonderSwan, Virtual Boy</small></div></header>
+        <ul>
+          <li><b>No boot ROMs:</b> the Lynx core decrypts a cartridge's boot code itself, and the Neo Geo Pocket has its own BIOS.</li>
+          <li><b>Sideways games turned upright</b> on the Lynx and WonderSwan, and the WonderSwan's clock follows your device.</li>
+          <li><b>Virtual Boy in three ways:</b> one eye, side by side, or red and blue glasses.</li>
+        </ul>
+      </article>
+      <article class="core" style="--c:var(--yellow)">
+        <header><img src="images/consoles/colecovision.png" alt=""><div><h3>Snolly 8-bit classics</h3><small>Atari 5200, Atari 7800, ColecoVision, MSX</small></div></header>
+        <ul>
+          <li><b>The 5200's analog stick</b> from the D-pad, and the 7800 with no BIOS.</li>
+          <li><b>ColecoVision's Super Game Module</b> and large homebrew cartridges.</li>
+          <li><b>MSX and MSX2 cartridges</b> with the free C-BIOS, so no system file is needed.</li>
+        </ul>
+      </article>
+      <article class="core" style="--c:var(--red)">
+        <header><img src="images/consoles/arcade.png" alt=""><div><h3>Snolly CPS</h3><small>Capcom CPS1 arcade · early</small></div></header>
+        <ul>
+          <li><b>YM2151 and OKI sound</b>, as on the arcade board.</li>
+          <li><b>Vertical games turned upright</b>, with the stick still moving the way you see.</li>
+          <li><b>Game sets as .zip files</b>, read just as they are.</li>
+        </ul>
+      </article>
     </div>
-    <div class="workbench"><b>On the workbench:</b> arcade cores for the Neo Geo and Capcom's CP System, with YM2610 and YM2151 sound. They're built and wait for testing with real games.</div>
+    <div class="workbench"><b>On the workbench:</b> touching the DS screen directly, PlayStation disc swapping, the Neo Geo's encrypted games, and more speed for the 3D consoles on iPhone and Apple TV.</div>
   </div>
 </section>
 
@@ -582,14 +693,14 @@
     <p class="intro">Snolly Pixels is in active development, and the Mac app is used every day. Here's where things stand.</p>
     <div class="roadmap">
       <div class="step"><span class="state done">Done</span><p><b>Mac library manager:</b> scanning, scraping, editing, favourites, bulk actions, and controller navigation.</p></div>
-      <div class="step"><span class="state done">Done</span><p><b>Our own emulators</b> for 13 consoles on Mac, iPhone, iPad and Apple TV (the Famicom Disk System on Mac, iPhone and iPad), with screen filters, save states, rewind and auto-resume.</p></div>
+      <div class="step"><span class="state done">Done</span><p><b>Our own emulators</b> for 33 consoles on Mac, iPhone, iPad and Apple TV, from the Atari 2600 to the DS, with screen filters, save states, rewind and auto-resume. The PlayStation, N64, Mega-CD, Neo Geo and arcade ones are early versions, in testing.</p></div>
       <div class="step"><span class="state done">Done</span><p><b>iCloud everywhere:</b> one Games folder, saves in iCloud Drive, and the library, games and saves on the Apple TV through CloudKit.</p></div>
       <div class="step"><span class="state done">Done</span><p><b>RetroAchievements</b> on every device, with hardcore mode, and an <b>Apple TV app</b> with Home, Continue Playing, consoles, search and game pages. The <b>Trophy Room</b> shows every achievement won, per console and game.</p></div>
       <div class="step"><span class="state done">Done</span><p><b>The look:</b> the row of four buttons, console shelves, sorting consoles by name, year or maker, and search on every device.</p></div>
       <div class="step"><span class="state done">Done</span><p><b>Play your way:</b> each console's own buttons on screen, the iPhone as an Apple TV controller, a screen filter per console, and the player profile with its ten titles.</p></div>
       <div class="step"><span class="state done">Done</span><p><b>Box art and details for free:</b> Libretro Thumbnails and the libretro database by default, with ScreenScraper when you sign in with your own account.</p></div>
       <div class="step"><span class="state now">Now</span><p>The <b><a href="https://testflight.apple.com/join/5bYjMQNr">TestFlight beta</a></b> is open to anyone. Next, the <b>App Store</b> for Mac, iPhone, iPad and Apple TV.</p></div>
-      <div class="step"><span class="state next">Later</span><p>More consoles (Atari 7800, Lynx, Neo Geo Pocket, WonderSwan and more), and heavier systems such as the PlayStation and N64 on newer devices.</p></div>
+      <div class="step"><span class="state next">Later</span><p>The early emulators finished, more consoles, and on the Mac, heavier systems that need a faster kind of emulation.</p></div>
     </div>
 
     <div class="closing reveal" id="press-start">
