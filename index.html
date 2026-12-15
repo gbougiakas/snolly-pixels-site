@@ -278,7 +278,7 @@
       <a class="btn ghost" href="#press-start">Press Start</a>
     </div>
     <div class="stage">
-      <div class="mac"><img src="images/screens/mac.jpg" alt="The Snolly Pixels library on the Mac: a sidebar with All Games, Profile, Played, Achievements, Favorites and the consoles, shelves of games with box art by console, and the row of four coloured buttons in the toolbar" loading="eager"></div>
+      <div class="mac"><img src="images/screens/mac.jpg" alt="The Snolly Pixels library on the Mac: a sidebar with All Games, Profile, Played, Favorites, Achievements and the consoles, shelves of games with box art by console, and the row of four coloured buttons in the toolbar" loading="eager"></div>
       <div class="phone"><img src="images/screens/iphone.jpg" alt="The library on an iPhone, grouped by maker and console" loading="eager"></div>
     </div>
     <p class="caption">The library on the Mac and iPhone. The games in these pictures are made up for the screenshots; with your own games, box art and details come from Libretro Thumbnails and the libretro database, and from ScreenScraper if you sign in with your own account.</p>
@@ -299,7 +299,7 @@
       <p class="intro" style="margin-bottom:24px">The toolbar is the row of four round buttons from the app icon, each with one job. The sidebar button is the dark pill beside it, and the same four colours run through the whole app.</p>
       <ul class="points">
         <li style="--c:var(--green)"><b>Green: Search.</b> A field slides out beside the row. It's there on the Mac (⌘F), iPhone, iPad and Apple TV.</li>
-        <li style="--c:var(--blue)"><b>Blue: View.</b> Icons, cards or a list, and the switch for grouping by console.</li>
+        <li style="--c:var(--blue)"><b>Blue: View.</b> Icons, cards or a list, and how every page of games is sorted and grouped.</li>
         <li style="--c:var(--yellow)"><b>Yellow: Scrape</b> on the Mac, <b>Add Games</b> on iPhone and iPad.</li>
         <li style="--c:var(--red)"><b>Red: Details</b> on the Mac, <b>Settings</b> on iPhone and iPad.</li>
       </ul>
@@ -324,7 +324,7 @@
     <div class="reveal">
       <div class="eyebrow" style="color:var(--blue)"><span class="stripe"><i></i><i></i><i></i><i></i></span>Your shelf, your order</div>
       <h2>Group by console. Sort by name, year, maker or play.</h2>
-      <p class="intro" style="margin-bottom:24px">With <b>Group By</b>, All Games and Favorites become shelves, by console or by maker (the way it starts), each with a header that stays at the top as you scroll. The sidebar and the shelves follow the same order, and so do all your devices.</p>
+      <p class="intro" style="margin-bottom:24px">With <b>Group By</b>, All Games, Played and Favorites become shelves, by console or by maker (the way it starts), each with a header that stays at the top as you scroll. Sort by Most Played and the maker you play most comes first, with its consoles and games in the same order. The sort order is the same on all your devices.</p>
       <ul class="points">
         <li style="--c:var(--green)"><b>Name:</b> A to Z, the way you'd look for it.</li>
         <li style="--c:var(--blue)"><b>Year:</b> from the Atari 2600 in 1977 to the DS in 2004.</li>
@@ -347,12 +347,13 @@
       <div class="card"><h3><span class="dot y">▶</span>Our own emulators</h3><p>Every built-in emulator is Snolly Pixels's own, written from scratch for the app, with no code from other emulators. They run without JIT, so it works on iPhone, iPad and Apple TV, and plays at full speed with no extra setup.</p></div>
       <div class="card"><h3><span class="dot r">☁</span>Saves that follow you</h3><p>Start a game on the Mac, carry on on the iPad, and finish it on the TV. Cartridge saves, save states with screenshots and emulator options all sync through your own iCloud, and the newest copy wins.</p></div>
       <div class="card"><h3><span class="dot g">⟳</span>The same library everywhere</h3><p>Scrape once on the Mac and every device gets the covers. Favourites and edits sync both ways through CloudKit in your private iCloud database, and a small bar says what's being sent or received. No server and no account other than your Apple Account.</p></div>
+      <div class="card"><h3><span class="dot y">⇆</span>Set it once</h3><p>Screen filters, sorting, grouping, scraping choices and swapped A and B buttons are the same on every device, through your own iCloud. Change one on the Mac and the iPhone, iPad and Apple TV follow.</p></div>
       <div class="card"><h3><span class="dot b">⌕</span>Search everywhere</h3><p>Find a game by name on every device: from the green Y button on the Mac, iPhone and iPad, and from its own tab, right after Home, on the Apple TV.</p></div>
       <div class="card"><h3><span class="dot y">🎮</span>Controllers first</h3><p>Use any controller the system supports, or a plain USB/Bluetooth HID pad on the Mac. Browse the library with the d-pad and switch consoles with L and R. iPhone and iPad show touch controls until a controller connects.</p></div>
       <div class="card"><h3><span class="dot r">✚</span>Each console's own buttons</h3><p>The touch controls show the buttons the console's controller had, with their names: B and A on the NES, 1 and 2 on the Master System, II and I on the PC Engine, A B C and X Y Z with Mode on the Mega Drive, FIRE, Select and Reset on the Atari 2600, and the keypad's numbers with * and # on the ColecoVision. In plain rows of our own, never a copy of anyone's controller.</p></div>
       <div class="card"><h3><span class="dot g">📱</span>Your iPhone as a TV controller</h3><p>No controller to hand? Turn on iPhones as Controllers on the Apple TV, and choose Use as Apple TV Controller on your iPhone. Enter the 4-digit code once, and the phone plays as the next player, with the buttons of the console that's playing and a Menu button for the game menu.</p></div>
       <div class="card"><h3><span class="dot b">★</span>Your player profile</h3><p>Games played, hours played, plays, consoles, achievements and save states, from every device. Climb ten titles, from Fresh Cartridge to Keeper of the Pixels, and see exactly what's left to unlock the next one.</p></div>
-      <div class="card"><h3><span class="dot r">◐</span>Our own Metal renderer</h3><p>Each frame goes from the emulator to the screen through our own Metal renderer and shaders, picked for you: a CRT that glows brighter on HDR displays for the home consoles, and each handheld's original LCD, with its pixel grid and colours. Nothing to choose, though you can pick another filter for any console in Settings.</p></div>
+      <div class="card"><h3><span class="dot r">◐</span>Our own Metal renderer</h3><p>Each frame goes from the emulator to the screen through our own Metal renderer and shaders. Each console starts with the picture that suits it: sharp pixels, smoothed edges for 3D games, or each handheld's own screen, from the Game Boy's green to the Virtual Boy's red on black. Pick another for any system in Settings, where each one shows its own picture, including a CRT that glows brighter on HDR displays.</p></div>
       <div class="card"><h3><span class="dot y">◎</span>Disc games too</h3><p>PlayStation, Mega-CD, PC Engine CD and Neo Geo CD games play from the disc images you made: .cue, .chd, .pbp or .iso. A .zip or .7z with several versions of a game plays the one named like the file.</p></div>
       <div class="card"><h3><span class="dot b">▭</span>Two screens, sized right</h3><p>On the DS, the top screen is shown large and the touch screen smaller: under it on iPhone and iPad, beside it on the Mac and Apple TV, with other layouts in the game's options.</p></div>
       <div class="card"><h3><span class="dot g">⏪</span>Play the way you like</h3><p>Four save-state slots with screenshots, auto-resume where you left off, rewind, fast-forward and per-game options. Frame pacing is tied to your display's refresh rate for smooth motion.</p></div>
@@ -381,12 +382,12 @@
       <div class="device"><div class="bar" style="background:var(--red)"></div><h3>Apple TV</h3><p>The same library, synced over CloudKit, played from the sofa with a controller or your iPhone. Pick up from Continue Playing where you left off on any other device.</p></div>
     </div>
     <div class="gallery reveal">
-      <figure><img src="images/screens/ipad.jpg" alt="The library on an iPad: the logo heads a sidebar with All Games, Profile, Played, Achievements, Favorites and the consoles, and games sit on shelves grouped by maker and console" loading="lazy"><figcaption>iPad: shelves by maker and console</figcaption></figure>
+      <figure><img src="images/screens/ipad.jpg" alt="The library on an iPad: the logo heads a sidebar with All Games, Profile, Played, Favorites, Achievements and the consoles, and games sit on shelves grouped by maker and console" loading="lazy"><figcaption>iPad: shelves by maker and console</figcaption></figure>
       <figure><img src="images/screens/iphone.jpg" alt="The library on an iPhone with the row of four buttons" loading="lazy"><figcaption>iPhone</figcaption></figure>
     </div>
     <div class="tv-row reveal">
       <figure><img src="images/screens/tv-home.jpg" alt="Apple TV Home with Recently Played and Favorites rows" loading="lazy"><figcaption>Apple TV: Home</figcaption></figure>
-      <figure><img src="images/screens/tv-sidebar.jpg" alt="Apple TV sidebar with Profile, Played, Achievements, Favorites, Settings and the consoles" loading="lazy"><figcaption>Apple TV: consoles</figcaption></figure>
+      <figure><img src="images/screens/tv-sidebar.jpg" alt="Apple TV sidebar with Profile, Played, Favorites, Achievements, Settings and the consoles" loading="lazy"><figcaption>Apple TV: consoles</figcaption></figure>
       <figure><img src="images/screens/tv-detail.jpg" alt="A game's page on the Apple TV with Play and Favorite" loading="lazy"><figcaption>Apple TV: a game's page</figcaption></figure>
     </div>
     <p class="caption"><b>The Apple TV and your iCloud storage.</b> The Apple TV can't open iCloud Drive, so for it your Mac, iPhone and iPad keep a second copy of each game in Snolly Pixels' own iCloud storage, and your games count twice towards your iCloud storage. The app asks once whether you have an Apple TV; without one, Keep Games for Apple TV stays off and no copies are made. You can change it any time in Settings.</p>
@@ -439,9 +440,9 @@
       <li style="--c:var(--green)"><b>Most Played:</b> the games you've spent longest in first, with the time under each.</li>
       <li style="--c:var(--blue)"><b>Recently Played:</b> the latest first, with Today, Yesterday or how long ago.</li>
       <li style="--c:var(--yellow)"><b>Every device counted:</b> an hour on the iPad and an hour on the Apple TV make two.</li>
-      <li style="--c:var(--red)"><b>Sort once:</b> the order you pick for Played, your games and your consoles follows you to every device through iCloud.</li>
+      <li style="--c:var(--red)"><b>Sort once:</b> one order for every page of games, and one for your consoles, follow you to every device through iCloud.</li>
     </ul>
-    <p class="caption">The games and times shown are made up for these pictures. Played and the new sorting are in the next build.</p>
+    <p class="caption">The games and times shown are made up for these pictures.</p>
   </div>
 </section>
 
@@ -716,7 +717,7 @@
       <div class="step"><span class="state done">Done</span><p><b>iCloud everywhere:</b> one Games folder, saves in iCloud Drive, and the library, games and saves on the Apple TV through CloudKit.</p></div>
       <div class="step"><span class="state done">Done</span><p><b>RetroAchievements</b> on every device, with hardcore mode, and an <b>Apple TV app</b> with Home, Continue Playing, consoles, search and game pages. The <b>Trophy Room</b> shows every achievement won, per console and game.</p></div>
       <div class="step"><span class="state done">Done</span><p><b>The look:</b> the row of four buttons, console shelves, sorting consoles by name, year, maker or play, and search on every device.</p></div>
-      <div class="step"><span class="state done">Done</span><p><b>Play your way:</b> each console's own buttons on screen, the iPhone as an Apple TV controller, a screen filter per console, and the player profile with its ten titles.</p></div>
+      <div class="step"><span class="state done">Done</span><p><b>Play your way:</b> each console's own buttons on screen, the iPhone as an Apple TV controller, a screen filter per console, settings that follow you between devices, Played with the hours in each game, and the player profile with its ten titles.</p></div>
       <div class="step"><span class="state done">Done</span><p><b>Box art and details for free:</b> Libretro Thumbnails and the libretro database by default, with ScreenScraper when you sign in with your own account.</p></div>
       <div class="step"><span class="state now">Now</span><p>The <b><a href="https://testflight.apple.com/join/5bYjMQNr">TestFlight beta</a></b> is open to anyone. Next, the <b>App Store</b> for Mac, iPhone, iPad and Apple TV.</p></div>
       <div class="step"><span class="state next">Later</span><p>The early emulators finished, more consoles, and on the Mac, heavier systems that need a faster kind of emulation.</p></div>
