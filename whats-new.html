@@ -45,6 +45,41 @@
   <h1>What's new</h1>
   <p class="lead">Every version and build, newest first. The beta is open to anyone on <a href="https://testflight.apple.com/join/5bYjMQNr">TestFlight</a>.</p>
     <section class="release">
+      <h2>1.0 (build 17)</h2>
+      <p class="date">16 December 2026</p>
+      <h3><span class="dot g"></span>What's new</h3>
+      <ul>
+        <li>HD mode: games drawn with twice the pixels each way, by an AI model we trained ourselves and that runs on your device. Turn it on in Settings › Graphics, on each device by itself. It works on every system except Nintendo 64, PlayStation and Nintendo DS, and takes the place of their screen filter. The busiest scenes may run less smoothly; if a game does, turn it off. The first Apple TV 4K (2017) is too slow for it.</li>
+        <li>Nintendo DS: touch the lower screen directly, with a finger or Apple Pencil on iPhone and iPad and with the mouse on the Mac. L now works as a button in the game there. The Apple TV keeps the cursor (hold L); to use it with a controller elsewhere, set Touch cursor to Hold L or Hold R in the game's options.</li>
+        <li>Achievement pop-ups stay longer and say what the achievement was for. On the Apple TV they're smaller.</li>
+        <li>Progress towards an achievement (12 of 75 coins, say) has its own pop-up with a bar and the count, and says it isn't unlocked yet.</li>
+        <li>A game says at the start that its achievements count as softcore.</li>
+        <li>Controller in a game's menu shows which button does what on that console, with a Swap A and B switch for that console only.</li>
+        <li>The top of the menu has a new look: a card with your player title and your achievements, and tiles for All Games, Played and Favorites. Profile and Achievements are now together, with a switch between them (on the Apple TV too).</li>
+        <li>Achievements has a Recently Earned row: the latest ones from all your devices, with the game and when. A game's earlier ones join it the next time you play it.</li>
+        <li>Settings › Filters (Screen Filters on iPhone, iPad and Apple TV) is now called Graphics.</li>
+        <li>iPhone and iPad: browse the library with a controller. Up and down move through the menu, right or A goes to the games, A plays, B goes back to the menu, and L and R switch consoles.</li>
+        <li>iPhone and iPad: Settings has a Controllers page, with the Swap A and B switch the Mac and Apple TV had.</li>
+      </ul>
+      <h3><span class="dot r"></span>What's fixed</h3>
+      <ul>
+        <li>Achievements work in Mega Drive games kept as .smd files; they were taken for unknown games.</li>
+        <li>Achievement unlocks that couldn't be sent, because you were offline or left the game at once, are kept and sent later. Settings shows how many are waiting, and when the last one was recorded.</li>
+        <li>Progress towards achievements that count something as you play is kept when you leave a game, and goes back with a save state or a rewind. It used to start from zero each time.</li>
+        <li>RetroAchievements' "Unknown Emulator" notice no longer looks like an achievement you unlocked.</li>
+        <li>Refresh in the Trophy Room fetches your RetroAchievements picture and points too, and new unlocks show the next time you open it.</li>
+        <li>Some games wouldn't download on the Apple TV, even with the app open on your Mac. The app on your Mac, iPhone or iPad now checks which games are missing from iCloud each time it opens, and sends them again.</li>
+        <li>A game started soon after opening the app on the Apple TV could continue from an older save, then replace the newer one from your other devices. The app now gets that game's latest saves first. If a newer save from another device would still be replaced, a copy of it is kept in iCloud Drive.</li>
+        <li>iPhone and iPad: Icons or Cards, picked in the blue View button, stays as you left it. It went back to Icons each time the app opened. The choice is the same on your Mac, iPad and iPhone.</li>
+        <li>iPad: no more green ring around the menu's selected row when a controller is connected.</li>
+        <li>8BitDo controllers with Nintendo letters, paired in Android mode (Start + B), had A and B, and X and Y, the wrong way round in games and menus. If you turned on Swap A and B for yours, turn it off again.</li>
+        <li>Finding box art and details is much faster for games that are still in iCloud: the app looks them up by name, and no longer downloads each game first.</li>
+        <li>Box art that didn't reach a device along with its game is now fetched the next time you open the app.</li>
+        <li>Some Nintendo DS games that stayed on a black screen or kept restarting now run, and games that ignored the touch screen now respond to it.</li>
+        <li>Nintendo DS games with a large save no longer write part of it over the beginning. This helps new saves; ones you already have stay as they are.</li>
+      </ul>
+    </section>
+    <section class="release">
       <h2>1.0 (build 16)</h2>
       <p class="date">15 December 2026</p>
       <h3><span class="dot g"></span>What's new</h3>
