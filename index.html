@@ -152,7 +152,7 @@
      No filter: a soft wide stroke under each pulse is its glow, cheap to draw while the page scrolls. */
   .tl-pulse, .tl-glow { fill: none; stroke: url(#tl-colors); stroke-linecap: round; }
   .tl-pulse { stroke-width: 3; } .tl-glow { stroke-width: 9; opacity: .22; }
-  .tl-node { position: relative; display: grid; grid-template-columns: 26px 1fr; grid-template-areas: "dot when" "dot card"; column-gap: 10px;
+  .tl-node { position: relative; display: grid; grid-template-columns: 26px 1fr; grid-template-areas: "dot when" "dot card"; column-gap: 10px; align-content: start;
     color: inherit; text-decoration: none; }
   .tl-when { grid-area: when; display: flex; align-items: baseline; gap: 8px; margin-bottom: 6px; }
   .tl-when b { font-size: 20px; font-weight: 800; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
@@ -791,6 +791,8 @@
       return { x: r.left + r.width / 2 - at.left, y: r.top + r.height / 2 - at.top };
     });
     const columns = parseInt(getComputedStyle(box).getPropertyValue("--n")) || 1;
+    // Rows by grid position, never by dot height: a row's dots share its first dot's height.
+    if (columns > 1) dots.forEach((p, i) => (p.y = dots[i - (i % columns)].y));
     const turn = 18, side = { right: at.width - 12, left: 12 };
     let d = `M ${dots[0].x} ${dots[0].y}`;
     const marks = [0];  // the line's length at each dot
@@ -798,7 +800,7 @@
     svg.appendChild(probe);
     for (let i = 1; i < dots.length; i++) {
       const a = dots[i - 1], b = dots[i];
-      if (columns === 1 || Math.abs(a.y - b.y) < 2) {
+      if (columns === 1 || i % columns !== 0) {
         d += ` L ${b.x} ${b.y}`;
       } else {
         // A row ends: out to the side it ended on, down, and back in on the next row.
