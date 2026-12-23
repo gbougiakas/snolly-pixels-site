@@ -37,8 +37,10 @@
   code { font: 15px ui-monospace, SFMono-Regular, Menlo, monospace; }
   footer { border-top: 1px solid var(--line); margin-top: 56px; padding: 28px 0 48px; color: var(--muted); font-size: 15px; }
 </style>
+<link rel="stylesheet" href="retro/retro.css">
+<link rel="stylesheet" href="retro/page.css">
 </head>
-<body>
+<body class="doc">
 <nav><div class="wrap"><a href="index.html"><img src="images/app-icon.png" alt="">Snolly Pixels</a></div></nav>
 <main class="wrap">
   <div class="stripe"><i></i><i></i><i></i><i></i></div>
@@ -49,6 +51,19 @@
       <p class="date">In the next build, not yet on TestFlight</p>
       <h3><span class="dot g"></span>What's new</h3>
       <ul>
+        <li>Controllers do more of what the consoles' own special ones did. Game Boy cartridges with rumble shake the controller, and tilt games follow the way you tilt it (or the left stick). The left stick is a real analog stick on the Atari 5200 and turns the paddle on the Atari 2600, and the right stick is the Virtual Boy's second d-pad.</li>
+        <li>Nintendo 64 games have a real analog stick: push the left stick a little to walk, all the way to run. The right stick is the C buttons, and games made for the Rumble Pak shake the controller, with saves still on the Controller Pak. The d-pad still works as the stick too.</li>
+        <li>PlayStation games have a DualShock: both sticks, L3 and R3, and both motors, in the games made for it. In older games the left stick is the d-pad, as before. For a game that needs its Analog button pressed, pick DualShock, analog from the start, in the game's options.</li>
+        <li>Game Boy Advance cartridges with something special inside work as they did. Rumble shakes the controller. Games you turn or tilt follow the controller itself, or the right stick. For the ones with a sunlight sensor, R2 brings the sun out and L2 takes it away; it starts dark, which is what these games want while you set up a new game.</li>
+        <li>Light gun games are played with the controller you have. Move the sight by turning the controller or with the right stick, fire with R2, and reload off the screen with L2; R3 puts the sight back in the middle. It works by itself in games made for a light gun on the NES, SNES, Mega Drive, Master System, Atari 7800 and PlayStation. A PlayStation game that's also played with a pad has Light gun in its options.</li>
+        <li>Games made for a mouse, a paddle or a steering controller work too: the right stick (or turning the controller) is the mouse, with R1 and L1 as its buttons, and the left stick, or the controller held like a wheel, turns the paddle. Early PlayStation racing games now steer with the stick, not only left and right, and R2 and L2 are the gas and the brake.</li>
+        <li>Sega CD: going on from a saved place right after a game starts no longer closes the app.</li>
+        <li>The Neo Geo's one trackball game starts and plays: roll the ball with either stick.</li>
+        <li>Nintendo 64 games with a Nintendo-lettered controller (Switch Pro, 8BitDo in Switch mode) play by its letters: the button marked A is the game's A, B is B.</li>
+        <li>Nintendo 64 pictures are cleaner: no more light lines along the edges of shapes, interlaced pictures no longer jump, and the untidy columns at the screen's sides are hidden.</li>
+        <li>PlayStation, Nintendo 64 and DS games can be drawn at a higher resolution, for sharper 3D: pick 2× or more next to the system's filter in Settings › Graphics (up to 8× on a Mac, 4× on an iPhone or iPad, 2× on an Apple TV). Each device keeps its own choice, and a game that's playing changes at once. On the DS, the 3D gets sharper while menus and other 2D pictures stay as they are, and touch works as before.</li>
+        <li>Second Screen for DS games: an iPhone or iPad on the same network shows the lower screen, and touching it touches the game, while the Mac, iPad, iPhone or Apple TV playing shows the upper screen alone. Choose Second Screen in the game's menu, then Use as Second Screen in the other device's + menu (a code the first time).</li>
+        <li>Cards show each game's size, at the end of the line under its title ("486 MB", "8.5 GB"). A disc game counts all its tracks. On the Apple TV a game shows its size once it's been fetched.</li>
         <li>HD is now a switch for each system, next to its filter in Settings › Graphics. While it's on, that system has no filter; turn it off and the one you picked is back. If you had HD mode on, it stays on for every system but the Game Boy, which looks better without it.</li>
         <li>HD button in a game, next to the pause button (in the game's menu on the Apple TV, and for controllers). It's the same switch as in Settings, for the system you're playing.</li>
         <li>Mac: browse everything with a controller. The d-pad moves through the menu, A or right goes to the games, A plays, and B goes back to the menu.</li>
@@ -68,6 +83,12 @@
         <li>Nintendo 64: games that save to flash memory find their save chip now.</li>
         <li>Mega-CD: after about 12 seconds on the console's start screen, Start did nothing and the game never began. It works whenever you press it now, and the game begins by itself if you don't.</li>
         <li>Atari 2600: two more paddle games get the paddles by themselves.</li>
+      </ul>
+      <h3><span class="dot r"></span>What's fixed</h3>
+      <ul>
+        <li>Six 32X games that stayed on a black screen at the start now play.</li>
+        <li>A game's details show its cover again; it could shrink to nothing.</li>
+        <li>iPhone and iPad: the pencil in a game's details opens the editor again.</li>
       </ul>
     </section>
     <section class="release">

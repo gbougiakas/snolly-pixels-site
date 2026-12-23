@@ -1,0 +1,70 @@
+/* The retro touches, on top of a page's own style: a pixel font, a pixel sunset, arcade buttons, an
+   old TV around videos and a games room at the foot of the page. This file, its pictures and its
+   font are shared and used as they are; what is one site's own goes in that site's style. */
+@font-face { font-family: "Snolly Arcade"; src: url("snolly-arcade.woff") format("woff"); font-display: swap; }
+:root { --arcade: "Snolly Arcade", ui-monospace, Menlo, monospace; --px: 3px;
+  --night: #15161c; --dusk: #2a1650; --violet: #5c1c6e; --pink: #ff3d8a; --cyan: #45d7ff; --amber: #ffb04a;
+  /* Arcade buttons: stepped corners, a lit top edge, a shaded bottom; pressed; the quiet kind. */
+  --btn: inset 0 4px 0 #fff0a8, inset 0 -4px 0 #e58a2a, 0 -4px 0 #0b0c14, 0 4px 0 #0b0c14, -4px 0 0 #0b0c14, 4px 0 0 #0b0c14;
+  --btn-down: inset 0 4px 0 #e58a2a, 0 -4px 0 #0b0c14, 0 4px 0 #0b0c14, -4px 0 0 #0b0c14, 4px 0 0 #0b0c14;
+  --btn-ghost: inset 0 4px 0 #4a3b86, inset 0 -4px 0 #1c1538, 0 -4px 0 #0b0c14, 0 4px 0 #0b0c14, -4px 0 0 #0b0c14, 4px 0 0 #0b0c14;
+}
+
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--cyan); outline-offset: 5px; }
+
+/* The sunset. --px is one art pixel; every picture is scaled by it, so all pixels are one size. */
+.sunset { position: relative; overflow: hidden; isolation: isolate; padding-bottom: calc(var(--px) * 116); }
+.scene { position: absolute; inset: 0; z-index: -1; pointer-events: none; --ground: calc(var(--px) * 38);
+  background: linear-gradient(transparent, rgba(42,22,80,.75) 45%, #5c1c6e 68%, #8f2374 78%, #c72e78 84%, #f0527a 90%); }
+.scene i, .scene b { position: absolute; display: block; image-rendering: pixelated; background-repeat: no-repeat; }
+.sun { width: calc(var(--px) * 96); height: calc(var(--px) * 96); left: 50%; margin-left: calc(var(--px) * -48); bottom: calc(var(--ground) + var(--px) * 12); background: url("sun.png") 0 0 / 100% 100%; }
+.sun::before { content: ""; position: absolute; inset: -14%; z-index: -1; border-radius: 50%; background: rgba(255,80,130,.2); }
+.skyline { left: 0; right: 0; bottom: var(--ground); height: calc(var(--px) * 72); background: url("skyline.png") 50% 100% / calc(var(--px) * 480) 100%; background-repeat: repeat-x !important; }
+.pyramid { width: calc(var(--px) * 116); height: calc(var(--px) * 50); bottom: calc(var(--ground) - var(--px) * 2); background-size: 100% 100%; z-index: 1; }
+.pyramid.left { left: max(-60px, calc(50% - var(--px) * 230)); background-image: url("pyramids-left.png"); }
+.pyramid.right { right: max(-60px, calc(50% - var(--px) * 230)); background-image: url("pyramids-right.png"); }
+.gem { width: calc(var(--px) * 30); height: calc(var(--px) * 34); right: max(4%, calc(50% - var(--px) * 205)); top: 96px; background: url("gem.png") 0 0 / 100% 100%; animation: bob 4s steps(4) infinite alternate; }
+@keyframes bob { to { transform: translateY(calc(var(--px) * 4)); } }
+/* The floor: a grid on a tilted plane, coming closer one square at a time. */
+.floor { left: 0; right: 0; bottom: 0; height: var(--ground); overflow: hidden; perspective: 160px; perspective-origin: 50% 0; border-top: var(--px) solid #ffb060; background: linear-gradient(#a02a86, #3b1a66 35%, #1c1636 75%, var(--night)); }
+.floor b { left: -60%; right: -60%; top: -64px; height: 520px; transform-origin: 50% 64px; transform: rotateX(62deg);
+  background: linear-gradient(90deg, rgba(255,110,200,.85) 2px, transparent 2px) 50% 0 / 64px 64px, linear-gradient(rgba(255,110,200,.85) 2px, transparent 2px) 0 0 / 64px 64px; background-repeat: repeat; animation: drive 3.2s linear infinite; }
+@keyframes drive { from { transform: rotateX(62deg) translateY(0); } to { transform: rotateX(62deg) translateY(64px); } }
+.floor::after { content: ""; position: absolute; inset: 40% 0 0; background: linear-gradient(transparent, var(--night)); }
+/* Pixel stars, in two sets that twinkle in turn. */
+.stars { width: var(--px); height: var(--px); left: 50%; top: 0; animation: twinkle 3s steps(2) infinite;
+  box-shadow: -610px 90px #fff, -520px 260px var(--cyan), -430px 130px #ffd34f, -350px 330px #fff, -470px 420px #ff8ac0, 380px 60px #fff, 470px 300px #ffd34f, 600px 210px #fff, 540px 420px var(--cyan), -760px 180px #fff, 780px 120px #ff8ac0, 720px 350px #fff, -690px 380px #ffd34f, -880px 90px var(--cyan), 900px 260px #fff, -230px 40px #fff, 210px 70px var(--cyan); }
+.stars.more { animation-delay: -1.5s;
+  box-shadow: -560px 170px #fff, -557px 170px #fff, -563px 170px #fff, -560px 167px #fff, -560px 173px #fff, -400px 230px #fff, -640px 300px #ffd34f, 420px 190px #ff8ac0, 423px 190px #ff8ac0, 417px 190px #ff8ac0, 420px 187px #ff8ac0, 420px 193px #ff8ac0, 660px 80px #fff, 520px 130px #fff, -820px 290px #fff, 830px 400px var(--cyan), -310px 90px var(--cyan); }
+@keyframes twinkle { 50% { opacity: .35; } }
+/* Card icons. */
+.px { display: block; width: 48px; height: 48px; margin-bottom: 14px; image-rendering: pixelated; background: 0 0 / 100% 100% no-repeat; }
+.px-gem { background-image: url("icon-gem.png"); } .px-cartridge { background-image: url("icon-cartridge.png"); }
+.px-pad { background-image: url("icon-pad.png"); } .px-card { background-image: url("icon-card.png"); }
+
+/* The timeline: years in the pixel font, and a trail of square dots for the pulses to follow. */
+.tl-when b { font: 400 16px/1.5 var(--arcade); letter-spacing: 0; color: var(--amber); }
+.tl-when span { font-size: 12px; }
+.tl-track { stroke-width: 4; stroke-dasharray: 4 12; stroke: rgba(255,255,255,.26); }
+.tl-dot { border-radius: 0; border-width: 3px; }
+
+/* Trailers play on an old TV: a plastic case, two knobs, a speaker and scanlines. */
+.tv { position: relative; justify-self: start; padding: 16px 16px 40px; border-radius: 20px; background: linear-gradient(#4b4562, #2b2740); box-shadow: inset 0 3px 0 #7a7199, inset 0 -4px 0 #17142a, 0 20px 50px rgba(0,0,0,.45); }
+.tv video { border: 4px solid #0b0c14; border-radius: 16px; box-shadow: none; }
+.tv::before { content: ""; position: absolute; left: 20px; bottom: 12px; width: 84px; height: 16px; background: repeating-linear-gradient(90deg, #0b0c14 0 4px, transparent 4px 8px); }
+.tv::after { content: ""; position: absolute; right: 46px; bottom: 11px; width: 18px; height: 18px; border-radius: 50%; background: #c9ccd8; box-shadow: 24px 0 0 #c9ccd8, -26px 0 0 -6px #5fe3a4; }
+
+/* The games room at the foot of the front page, whole art pixels at every width. */
+.room { height: 450px; margin-top: 40px; background: url("room.png") 50% 0 / 1440px 450px no-repeat; image-rendering: pixelated;
+  -webkit-mask: linear-gradient(transparent, #000 12%); mask: linear-gradient(transparent, #000 12%); }
+@media (min-width: 1441px) { .room { height: 600px; background-size: 1920px 600px; } }
+@media (min-width: 1921px) { .room { height: 750px; background-size: 2400px 750px; } }
+.room + footer { border-top: 0; padding-top: 28px; }
+
+@media (max-width: 760px) {
+  :root { --px: 2px; }
+  .gem { top: 76px; }
+  .pyramid.left { left: -70px; } .pyramid.right { right: -90px; }
+  .room { height: 300px; background-size: 960px 300px; }
+}
+@media (prefers-reduced-motion: reduce) { .gem, .floor b, .stars { animation: none; } }

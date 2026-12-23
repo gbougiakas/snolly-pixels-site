@@ -261,6 +261,8 @@
     .reveal.shown { opacity: 1; transform: none; }
   }
 </style>
+<link rel="stylesheet" href="retro/retro.css">
+<link rel="stylesheet" href="retro/page.css">
 </head>
 <body>
 
@@ -281,6 +283,13 @@
 </nav>
 
 <header class="hero">
+  <div class="sunset">
+  <div class="scene" aria-hidden="true">
+    <i class="stars"></i><i class="stars more"></i><i class="gem"></i>
+    <i class="sun"></i><i class="skyline"></i>
+    <i class="pyramid left"></i><i class="pyramid right"></i>
+    <i class="floor"><b></b></i>
+  </div>
   <div class="wrap">
     <img class="icon" src="images/app-icon.png" alt="Snolly Pixels app icon">
     <h1>Your retro games,<br><span>on every screen you own.</span></h1>
@@ -294,6 +303,9 @@
       <a class="btn ghost" href="#features">See what it does</a>
       <a class="btn ghost" href="#press-start">Press Start</a>
     </div>
+  </div>
+  </div>
+  <div class="wrap">
     <div class="stage">
       <div class="mac"><img src="images/screens/mac.jpg" alt="The Snolly Pixels library on the Mac: a sidebar headed by a profile card with the achievements, tiles for All Games, Played and Favorites, and the consoles; shelves of games with box art by console, and the row of four coloured buttons in the toolbar" loading="eager"></div>
       <div class="phone"><img src="images/screens/iphone.jpg" alt="The library on an iPhone, grouped by maker and console" loading="eager"></div>
@@ -388,9 +400,9 @@
     <h2>One Games folder. Four kinds of screen.</h2>
     <p class="intro">Your games live in a single folder in iCloud Drive, with a sub-folder per console. Each device reads it in the way that suits it best.</p>
     <figure class="film reveal">
-      <video controls playsinline preload="none" poster="images/sync-poster.jpg" aria-describedby="film-caption">
+      <div class="tv"><video controls playsinline preload="none" poster="images/sync-poster.jpg" aria-describedby="film-caption">
         <source src="video/sync.mp4" type="video/mp4">
-      </video>
+      </video></div>
       <figcaption id="film-caption">Add a game on the Mac and it turns up on the iPad, the iPhone and the Apple TV. 27 seconds, with music.</figcaption>
     </figure>
     <div class="devices">
@@ -722,6 +734,8 @@
     </div>
   </div>
 </section>
+
+<div class="room" role="img" aria-label="A games room at night, in pixels: two arcade machines, a TV that says Game Over, a console with two controllers and a shelf of games"></div>
 
 <footer>
   <div class="wrap">

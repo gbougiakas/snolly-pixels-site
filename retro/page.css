@@ -1,0 +1,39 @@
+/* The retro look on this site's pages; the art, font and scene are in retro.css. */
+section h2, .doc h2 { font: 400 24px/1.5 var(--arcade); letter-spacing: 0; text-transform: uppercase; text-shadow: 3px 3px 0 #4a1c74; }
+.doc h2 { font-size: 16px; text-shadow: 2px 2px 0 #4a1c74; }
+.eyebrow { font: 400 16px/1.5 var(--arcade); letter-spacing: 0; }
+.stripe i { border-radius: 0; }
+@media (min-width: 900px) { section .wrap:not(.split) > h2, .closing h2 { font-size: 32px; text-shadow: 4px 4px 0 #4a1c74; } }
+
+/* Arcade buttons. */
+.btn, .btn.primary, .signup button { font: 400 16px/1.5 var(--arcade); text-transform: uppercase; border: 0; border-radius: 0; margin: 4px; padding: 14px 22px;
+  background: #ffd34f; color: #2a1238; box-shadow: var(--btn); }
+.btn:hover, .btn.primary:hover { background: #ffe07d; }
+.btn:active { transform: translateY(3px); box-shadow: var(--btn-down); }
+.btn.ghost { background: #2c2350; color: var(--text); border: 0; box-shadow: var(--btn-ghost); }
+.btn.ghost:hover { background: #382d66; }
+/* Long labels on the text pages stay in the text's font. */
+.doc .btn { font: 700 16px/1.5 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif; text-transform: none; }
+
+/* The front page's top: the sunset behind the title, then the pictures of the app. */
+.hero { padding-top: 0; }
+.sunset .wrap { padding-top: 64px; }
+/* Room for the sun under the buttons. */
+.hero .sunset { padding-bottom: calc(var(--px) * 134); }
+.hero .sunset p.lead { color: #e2e4f0; }
+.sunset .chip { background: rgba(21,16,48,.72); border-color: rgba(255,255,255,.16); }
+.hero .stage { margin-top: 24px; }
+.number b { font: 400 32px/1.2 var(--arcade); letter-spacing: 0; margin-bottom: 6px; }
+
+/* The cards' round marks, as arcade buttons. */
+.card .dot { box-shadow: inset 0 3px 0 rgba(255,255,255,.35), inset 0 -4px 0 rgba(0,0,0,.28), 0 0 0 3px #0b0c14, 0 0 0 4px rgba(255,255,255,.12); }
+
+/* The films play on the old TV. */
+.film .tv video { width: 100%; border: 4px solid #0b0c14; border-radius: 16px; box-shadow: none; }
+
+.signup input[type=email] { background: rgba(11,12,30,.75); border: 0; border-radius: 0; margin: 4px; box-shadow: 0 -4px 0 #0b0c14, 0 4px 0 #0b0c14, -4px 0 0 #0b0c14, 4px 0 0 #0b0c14; }
+.room + footer { margin-top: 0; }
+@media (max-width: 760px) { .btn, .btn.primary, .signup button { padding: 12px 14px; } .sunset .wrap { padding-top: 44px; } }
+/* The button row's card fits a phone's width. */
+.split > * { min-width: 0; }
+@media (max-width: 480px) { .pad-card { padding: 28px 12px; } }
